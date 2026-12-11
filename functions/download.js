@@ -1,47 +1,57 @@
 /**
  * Cloudflare Pages Function — GET /download
  *
- * Resolves the latest stable PenguinIQ AI APK from the public GitHub
- * repository and redirects (302) to that exact release asset.
+ * One job: get the visitor straight to the newest stable PenguinIQ AI APK
+ * file so the browser download starts immediately. The visitor must never
+ * land on the GitHub Releases page in the success path.
  *
- * Contract (agree/keep in sync with the release workflow):
- *  - Repository: theSimpleCoder37/PenguinIQAI (public)
- *  - Endpoint:   GET https://api.github.com/repos/.../releases/latest
- *                (latest = newest published, non-draft, non-prerelease)
- *  - Asset:      the preferred EXPECTED_APK_ASSET_NAME (env var or default
- *                below) when the latest release contains it; otherwise the
- *                release's single non-debug .apk asset. So /download always
- *                points at the newest release's APK and the browser
- *                downloads that file directly. If several candidate APKs
- *                exist with no preferred match, we never guess: fall back.
- *                The redirect target is never taken from the request, only
- *                from the validated GitHub release payload.
- *  - The APK itself is NOT proxied through this Function.
+ * How it resolves the file:
+ *  1. Ask the GitHub API for the latest stable release (2 quick attempts,
+ *     4s timeout each). From that payload only:
+ *       - the preferred asset EXPECTED_APK_ASSET_NAME (env var or default),
+ *         when present; otherwise
+ *       - the release's single non-debug .apk asset.
+ *     The chosen URL is validated (HTTPS, github.com, this repo's
+ *     /releases/download/ path) and returned as a 302. GitHub then serves
+ *     the file itself, so the APK is never proxied through this Function.
+ *  2. If the API cannot give a usable answer (rate limit, timeout, error,
+ *     no release, ambiguous assets, unexpected host), redirect to
+ *     KNOWN_APK_URL: the direct file URL of the current known release.
+ *     This keeps the button working in every situation and still starts
+ *     a direct download. It never sends anyone to the Releases page.
  *
- * Failure behaviour: any problem (API down/timeout, non-2xx, invalid JSON,
- * no release, missing/mismatched asset, unexpected host) redirects to the
- * GitHub Releases page with ?download=unavailable, where the website shows
- * a clear "try the releases page" notice. Nothing here ever caches a
- * missing release indefinitely: successful metadata gets a short 60s
- * shared-cache window; failures are `no-store`.
+ * All redirects are `Cache-Control: no-store`, so every click resolves
+ * the newest release fresh instead of a cached old file URL.
  */
 
 const REPO = 'theSimpleCoder37/PenguinIQAI';
 const LATEST_RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`;
-const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
 const DEFAULT_ASSET_NAME = 'PenguinIQAI-v1.0.apk';
-const TIMEOUT_MS = 8000;
+// Direct file URL of the current release. Used only when the GitHub API
+// lookup above cannot answer; bump this when a newer release is the one
+// every visitor should get during an API outage.
+const KNOWN_APK_URL =
+  'https://github.com/theSimpleCoder37/PenguinIQAI/releases/download/v1.0/PenguinIQAI-v1.0.apk';
+const TIMEOUT_MS = 4000;
 
-function fallback() {
-  return Response.redirect(`${RELEASES_PAGE}?download=unavailable`, 302);
+function direct(url) {
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: url,
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+    },
+  });
 }
 
 function isAllowedAssetUrl(rawUrl) {
   try {
     const url = new URL(rawUrl);
-    // GitHub release downloads are served from github.com (which redirects
-    // to a signed objects.githubusercontent.com URL for the actual bytes).
-    // We only ever redirect to the browser_download_url GitHub returns.
+    // GitHub release downloads live on github.com/.../releases/download/
+    // (which then redirects to signed storage for the actual bytes).
+    // We only ever redirect to a browser_download_url GitHub returned.
     return (
       url.protocol === 'https:' &&
       url.hostname === 'github.com' &&
@@ -52,44 +62,46 @@ function isAllowedAssetUrl(rawUrl) {
   }
 }
 
+// Fetch the latest-release payload. Returns null on any failure; the
+// caller then uses the known-APK fallback, so null is a normal outcome.
+async function fetchLatestRelease() {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(LATEST_RELEASE_API, {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'PenguinIQAI-Website-Download',
+        },
+        signal: controller.signal,
+      });
+      clearTimeout(timeout);
+      if (!res.ok) return null;
+      try {
+        return await res.json();
+      } catch {
+        return null;
+      }
+    } catch {
+      clearTimeout(timeout);
+      // Network hiccup: one quick retry, then the caller falls back.
+    }
+  }
+  return null;
+}
+
 export async function onRequestGet(context) {
   const { request, env } = context;
   const expectedName =
     (env?.EXPECTED_APK_ASSET_NAME || '').trim() || DEFAULT_ASSET_NAME;
 
-  // Only GET is meaningful here; anything else goes to the static site.
+  // Only GET/HEAD are meaningful here; anything else is rejected.
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response('Method not allowed', { status: 405 });
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
-
-  let release;
-  try {
-    const res = await fetch(LATEST_RELEASE_API, {
-      headers: {
-        Accept: 'application/vnd.github+json',
-        'User-Agent': 'PenguinIQAI-Website-Download',
-        // Short shared cache of release *metadata* only (60s). Failures
-        // below are returned no-store, so a missing release is never
-        // cached indefinitely.
-        'Cache-Control': 'public, max-age=60',
-      },
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
-    if (!res.ok) return fallback();
-
-    try {
-      release = await res.json();
-    } catch {
-      return fallback();
-    }
-  } catch {
-    clearTimeout(timeout);
-    return fallback();
-  }
+  const release = await fetchLatestRelease();
 
   // Defensive validation of the release payload.
   if (
@@ -99,7 +111,7 @@ export async function onRequestGet(context) {
     release.prerelease !== false ||
     !Array.isArray(release.assets)
   ) {
-    return fallback();
+    return direct(KNOWN_APK_URL);
   }
 
   const isUsable = (a) =>
@@ -114,7 +126,8 @@ export async function onRequestGet(context) {
   );
 
   // Otherwise: the latest release's only candidate APK (debug/test/
-  // unsigned builds are never served). Ambiguity falls back safely.
+  // unsigned builds are never served). Ambiguity uses the known fallback
+  // instead of guessing which file the visitor wanted.
   if (!asset) {
     const candidates = release.assets.filter(
       (a) =>
@@ -124,17 +137,8 @@ export async function onRequestGet(context) {
     );
     asset = candidates.length === 1 ? candidates[0] : null;
   }
-  if (!asset) {
-    return fallback();
-  }
 
-  return Response.redirect(asset.browser_download_url, 302, {
-    headers: {
-      'Cache-Control': 'private, max-age=60',
-      'X-Content-Type-Options': 'nosniff',
-      'Referrer-Policy': 'no-referrer',
-    },
-  });
+  return direct(asset ? asset.browser_download_url : KNOWN_APK_URL);
 }
 
 // Cloudflare Pages Functions also use onRequest when no method-specific

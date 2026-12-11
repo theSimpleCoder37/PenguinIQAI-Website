@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequestGet } from './download.js';
 
-const RELEASES = 'https://github.com/theSimpleCoder37/PenguinIQAI/releases';
+const KNOWN_APK =
+  'https://github.com/theSimpleCoder37/PenguinIQAI/releases/download/v1.0/PenguinIQAI-v1.0.apk';
 const APK_URL =
   'https://github.com/theSimpleCoder37/PenguinIQAI/releases/download/v1.0/PenguinIQAI-v1.0.apk';
 
@@ -42,7 +43,7 @@ test('redirects 302 to the exact configured APK asset', async () => {
   }
 });
 
-test('falls back to Releases when the expected asset is missing', async () => {
+test('falls back to the known APK download when no candidate asset exists', async () => {
   const restore = mockFetch(async () =>
     Response.json({
       draft: false,
@@ -53,7 +54,7 @@ test('falls back to Releases when the expected asset is missing', async () => {
   try {
     const res = await onRequestGet(ctx());
     assert.equal(res.status, 302);
-    assert.equal(res.headers.get('location'), `${RELEASES}?download=unavailable`);
+    assert.equal(res.headers.get('location'), KNOWN_APK);
   } finally {
     restore();
   }
@@ -63,7 +64,7 @@ test('falls back on GitHub API error (404 = no release yet)', async () => {
   const restore = mockFetch(async () => new Response('Not Found', { status: 404 }));
   try {
     const res = await onRequestGet(ctx());
-    assert.equal(res.headers.get('location'), `${RELEASES}?download=unavailable`);
+    assert.equal(res.headers.get('location'), KNOWN_APK);
   } finally {
     restore();
   }
@@ -75,7 +76,7 @@ test('falls back on network failure / timeout abort', async () => {
   });
   try {
     const res = await onRequestGet(ctx());
-    assert.equal(res.headers.get('location'), `${RELEASES}?download=unavailable`);
+    assert.equal(res.headers.get('location'), KNOWN_APK);
   } finally {
     restore();
   }
@@ -96,7 +97,7 @@ test('never redirects to an unexpected host or arbitrary URL', async () => {
   );
   try {
     const res = await onRequestGet(ctx());
-    assert.equal(res.headers.get('location'), `${RELEASES}?download=unavailable`);
+    assert.equal(res.headers.get('location'), KNOWN_APK);
   } finally {
     restore();
   }
@@ -112,7 +113,7 @@ test('rejects draft / prerelease payloads defensively', async () => {
   );
   try {
     const res = await onRequestGet(ctx());
-    assert.equal(res.headers.get('location'), `${RELEASES}?download=unavailable`);
+    assert.equal(res.headers.get('location'), KNOWN_APK);
   } finally {
     restore();
   }
@@ -153,7 +154,7 @@ test('does not guess between multiple candidate APKs', async () => {
   );
   try {
     const res = await onRequestGet(ctx());
-    assert.equal(res.headers.get('location'), `${RELEASES}?download=unavailable`);
+    assert.equal(res.headers.get('location'), KNOWN_APK);
   } finally {
     restore();
   }

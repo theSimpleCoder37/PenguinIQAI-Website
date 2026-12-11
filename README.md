@@ -50,7 +50,7 @@ PenguinIQ AI app, on the student’s phone.
 `functions/download.js` handles `GET /download`:
 
 1. Fetches `https://api.github.com/repos/theSimpleCoder37/PenguinIQAI/releases/latest`
-   (public, no token) with an 8-second timeout.
+   (public, no token), up to 2 attempts with a 4-second timeout each.
 2. Validates the release is published, not a draft, not a prerelease.
 3. Picks the asset named `EXPECTED_APK_ASSET_NAME` (env var overrides the
    default) when present; otherwise the release's single non-debug `.apk`
@@ -59,11 +59,15 @@ PenguinIQ AI app, on the student’s phone.
 4. Validates the asset URL is HTTPS on `github.com` under this repo’s
    `/releases/download/` path, then `302`-redirects to it. The APK is never
    proxied through the Function.
-5. On **any** failure (API down, timeout, non-2xx, invalid JSON, no release,
-   missing/mismatched asset, unexpected host) it redirects to the GitHub
-   Releases page with `?download=unavailable`, where the site shows a clear
-   notice. Successful metadata is cached only 60 s; failures are `no-store`,
-   so a missing release is never cached indefinitely.
+5. On **any** API failure (rate limit, down, timeout, non-2xx, invalid
+   JSON, no release, missing/mismatched asset, unexpected host) it
+   redirects to `KNOWN_APK_URL` in `functions/download.js`: the direct
+   file URL of the current release. The visitor always lands on a direct
+   APK download and never on the Releases page. All redirects are
+   `Cache-Control: no-store`, so every click resolves the newest release
+   fresh. (GitHub's unauthenticated API rate limit can be flaky from
+   shared egress IPs, which is why this fallback exists: bump
+   `KNOWN_APK_URL` when a newer release becomes the default.)
 
 Test the Function logic locally (mocked GitHub responses — success, missing
 asset, API 404, network failure, evil-host URL, draft release):

@@ -1,0 +1,5 @@
+# Always revalidate pages/assets so visitors never stay stuck on an old
+# cached copy after a deploy (browsers re-request, Cloudflare answers
+# 304 when nothing changed).
+/*
+  Cache-Control: public, max-age=0, must-revalidate
