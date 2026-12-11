@@ -1,0 +1,44 @@
+/* Design tokens — "The Annotated Study Notebook"
+   70% clean editorial · 20% subtle notebook · 10% penguin personality */
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --ink: #0a0c0f;
+  --slate: #131b22;
+  --paper: #f7f4ec;
+  --paper-blue: #f1f6fa;
+  --belly: #f4f8fb;
+  --ice: #80d3e6;
+  --ice-deep: #0e6b7d; /* darker ice, WCAG-friendly for text/links on paper */
+  --penguin-navy: #152233;
+  --penguin-cyan: #4abdc7;
+  --penguin-orange: #eb9033;
+  --muted: #55636e;
+  --ink-soft: #46525c;
+  --ember: #c8501b; /* annotation accent; white text on it passes 4.5:1 */
+  --rust: #b3261e; /* error text */
+  --line: #d8e0e5;
+  --line-strong: #b9c6cf;
+  --focus: #0e6b7d;
+
+  /* Type */
+  --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat Variable', 'Segoe Script', cursive;
+
+  /* Space & shape */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 28px;
+  --header-h: 4.5rem;
+  --shadow-frame: 0 24px 60px -24px rgb(10 12 15 / 0.35), 0 4px 16px rgb(10 12 15 / 0.08);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

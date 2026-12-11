@@ -1,0 +1,256 @@
+import { SCREENS } from './walkthrough-data.js';
+import { buildOverlay } from './annotation-renderer.js';
+
+const AUTOPLAY_MS = 3000;
+const reducedMotionQuery = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Self-contained app tour.
+ *
+ * One linear path through every annotation on every screen (19 steps):
+ * Home 1-3, Answer Maker 1-3, Learner Buddy 1-3, Exercise Maker 1-3,
+ * Settings 1-4, About 1-3. One obvious way forward ("Next step"), one way
+ * back ("Back"), and one Play/Pause/Watch again toggle. Screen tabs above
+ * the tablet jump straight to a screen. Everything (screenshot, arrows,
+ * explanation, progress, controls) lives inside or directly around the
+ * single tablet frame, so nobody scrolls between preview and explanation.
+ *
+ * Autoplay starts only from the explicit Play button, never moves on its
+ * own, pauses on manual navigation or when the tab is hidden, and is
+ * disabled entirely for reduced-motion visitors. At the end of the tour a
+ * completion state offers "Watch again".
+ */
+export function initWalkthrough(root) {
+  if (!root) return;
+  const reducedMotion = reducedMotionQuery();
+
+  const stage = root.querySelector('[data-wt-stage]');
+  const tabsWrap = root.querySelector('[data-wt-tabs]');
+  const panelKicker = root.querySelector('[data-wt-kicker]');
+  const panelTitle = root.querySelector('[data-wt-title]');
+  const panelBody = root.querySelector('[data-wt-body]');
+  const stepLabel = root.querySelector('[data-wt-step-label]');
+  const progressBar = root.querySelector('[data-wt-progress-bar]');
+  const caption = root.querySelector('[data-wt-caption]');
+  const live = root.querySelector('[data-wt-live]');
+  const prevBtn = root.querySelector('[data-wt-prev]');
+  const nextBtn = root.querySelector('[data-wt-next]');
+  const playBtn = root.querySelector('[data-wt-play]');
+  const motionNote = root.querySelector('[data-wt-motion-note]');
+
+  // Flattened global step list: [{screen, ann}, ...] across all screens.
+  const steps = [];
+  SCREENS.forEach((screen, si) => {
+    screen.annotations.forEach((_, ai) => steps.push({ screen: si, ann: ai }));
+  });
+  const TOTAL = steps.length;
+
+  const state = { step: 0, playing: false, finished: false, timer: null };
+
+  // ---- One untouched screenshot + SVG overlay per screen -----------------
+  const figures = SCREENS.map((screen, si) => {
+    const fig = document.createElement('figure');
+    fig.className = 'wt-figure';
+    fig.dataset.screen = screen.id;
+    fig.hidden = si !== 0;
+
+    const picture = document.createElement('picture');
+    const source = document.createElement('source');
+    source.type = 'image/webp';
+    source.srcset = `/assets/screenshots/${screen.file}.webp`;
+    const img = document.createElement('img');
+    img.src = `/assets/screenshots/${screen.file}.png`;
+    img.alt = screen.alt;
+    img.width = 1280;
+    img.height = 2048;
+    img.decoding = 'async';
+    img.loading = si === 0 ? 'eager' : 'lazy';
+    if (si === 0) img.setAttribute('fetchpriority', 'high');
+    picture.append(source, img);
+
+    const { svg, setActive } = buildOverlay(screen, { reducedMotion });
+    fig.append(picture, svg);
+    stage.appendChild(fig);
+    return { fig, img, setActive };
+  });
+
+  // ---- Screen tabs (jump straight to any screen) -------------------------
+  const tabButtons = SCREENS.map((screen, si) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wt-tab';
+    btn.setAttribute('aria-pressed', String(si === 0));
+    btn.dataset.wtTab = String(si);
+    btn.textContent = screen.tab;
+    btn.addEventListener('click', () => {
+      stopTour();
+      goToStep(steps.findIndex((s) => s.screen === si));
+    });
+    tabsWrap.appendChild(btn);
+    return btn;
+  });
+
+  // ---- Rendering ---------------------------------------------------------
+  function render(announce = true) {
+    const { screen: si, ann: ai } = steps[state.step];
+    const screen = SCREENS[si];
+    const ann = screen.annotations[ai];
+
+    figures.forEach((f, i) => {
+      f.fig.hidden = i !== si;
+    });
+    tabButtons.forEach((btn, i) => {
+      const selected = i === si && !state.finished;
+      btn.setAttribute('aria-pressed', String(i === si));
+      btn.classList.toggle('is-active', selected);
+    });
+
+    figures[si].setActive(state.finished ? -1 : ai);
+
+    if (state.finished) {
+      panelKicker.textContent = 'Tour complete';
+      panelTitle.textContent = "That's the full tour";
+      panelBody.textContent =
+        'You have seen all six screens of PenguinIQ AI. Ready to start? Download the app below.';
+      stepLabel.textContent = `All ${TOTAL} steps done`;
+    } else {
+      panelKicker.textContent = screen.kicker;
+      panelTitle.textContent = ann.title;
+      panelBody.textContent = ann.body;
+      stepLabel.textContent = `Step ${state.step + 1} of ${TOTAL} · ${screen.tab}`;
+    }
+
+    if (progressBar) {
+      const pct = state.finished ? 100 : ((state.step + (state.playing ? 1 : 0)) / TOTAL) * 100;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    // Gentle caption swap animation (skipped under reduced motion via CSS).
+    if (caption) {
+      caption.classList.remove('is-swapping');
+      void caption.offsetWidth;
+      caption.classList.add('is-swapping');
+    }
+
+    prevBtn.disabled = state.step === 0 && !state.finished;
+    nextBtn.disabled = state.step === TOTAL - 1 && !state.finished;
+
+    if (playBtn) {
+      if (state.playing) {
+        playBtn.textContent = '❚❚ Pause';
+        playBtn.setAttribute('aria-pressed', 'true');
+        playBtn.setAttribute('aria-label', 'Pause the tour');
+      } else if (state.finished) {
+        playBtn.textContent = '↺ Watch again';
+        playBtn.setAttribute('aria-pressed', 'false');
+        playBtn.setAttribute('aria-label', 'Watch the tour again from the start');
+      } else {
+        playBtn.textContent = '▶ Play tour';
+        playBtn.setAttribute('aria-pressed', 'false');
+        playBtn.setAttribute('aria-label', 'Play the tour automatically');
+      }
+    }
+
+    if (announce && live) {
+      live.textContent = state.finished
+        ? "Tour complete. That's the full tour of PenguinIQ AI."
+        : `${screen.kicker}: ${ann.title}. ${ann.body}`;
+    }
+  }
+
+  function goToStep(step) {
+    state.step = Math.min(Math.max(step, 0), TOTAL - 1);
+    state.finished = false;
+    render();
+  }
+
+  function nextStep() {
+    if (state.step < TOTAL - 1) goToStep(state.step + 1);
+  }
+
+  function prevStep() {
+    if (state.finished) {
+      state.finished = false;
+      render();
+      return;
+    }
+    if (state.step > 0) goToStep(state.step - 1);
+  }
+
+  // ---- Autoplay (manual start only) --------------------------------------
+  function scheduleNext() {
+    clearTimeout(state.timer);
+    if (!state.playing) return;
+    state.timer = setTimeout(() => {
+      if (state.step < TOTAL - 1) {
+        goToStep(state.step + 1);
+        scheduleNext();
+      } else {
+        // Last step has been shown for a full interval: finish gracefully.
+        state.playing = false;
+        state.finished = true;
+        render();
+      }
+    }, AUTOPLAY_MS);
+  }
+
+  function startTour() {
+    if (reducedMotion || state.playing) return;
+    if (state.finished || state.step === TOTAL - 1) {
+      // Restart from the very beginning so Play always shows motion.
+      state.step = 0;
+      state.finished = false;
+      render(false);
+    }
+    state.playing = true;
+    render(false);
+    scheduleNext();
+  }
+
+  function stopTour() {
+    if (!state.playing) return;
+    state.playing = false;
+    clearTimeout(state.timer);
+    render(false);
+  }
+
+  if (playBtn) {
+    if (reducedMotion) {
+      playBtn.disabled = true;
+      playBtn.title =
+        'Autoplay is off because reduced motion is on in your device settings.';
+      if (motionNote) motionNote.hidden = false;
+    }
+    playBtn.addEventListener('click', () => {
+      if (state.playing) stopTour();
+      else startTour();
+    });
+  }
+
+  prevBtn.addEventListener('click', () => { stopTour(); prevStep(); });
+  nextBtn.addEventListener('click', () => { stopTour(); nextStep(); });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTour();
+  });
+
+  root.addEventListener('keydown', (event) => {
+    const target = event.target.closest('button, [tabindex]');
+    if (!target) return;
+    if (event.altKey && event.key === 'ArrowRight') { event.preventDefault(); stopTour(); nextStep(); }
+    else if (event.altKey && event.key === 'ArrowLeft') { event.preventDefault(); stopTour(); prevStep(); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); stopTour(); nextStep(); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); stopTour(); prevStep(); }
+    else if (event.key === 'Home') { event.preventDefault(); stopTour(); goToStep(0); }
+    else if (event.key === 'End') { event.preventDefault(); stopTour(); goToStep(TOTAL - 1); }
+  });
+
+  render(false);
+
+  return {
+    startTour,
+    stopTour,
+    getState: () => ({ ...state }),
+  };
+}

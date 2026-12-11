@@ -1,0 +1,376 @@
+/*
+ * App tour: ONE self-contained tablet frame.
+ *
+ * The tablet bezel contains everything: the real screenshot (top on
+ * mobile, left on desktop) and the explanation caption docked inside the
+ * same frame (below the screenshot on mobile, beside it on desktop).
+ * One linear path through all steps: Back / Next step buttons, a progress
+ * bar with a step counter, and a single Play / Pause / Watch again toggle.
+ * Screen tabs sit in one slim row above the frame. There is no separate
+ * explanation card below, so nobody scrolls between preview and text.
+ */
+
+.wt {
+  max-width: 62rem;
+  margin-inline: auto;
+}
+
+/* Screen tabs: one slim scrollable row above the tablet */
+.wt-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.25rem 0.125rem 0.75rem;
+}
+
+.wt-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.wt-tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0.5625rem 1.125rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: rgb(255 255 255 / 0.6);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.wt-tab:hover {
+  background: #fff;
+}
+
+.wt-tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- The tablet frame ---------- */
+.wt-tablet {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  padding: 0.625rem;
+  background: var(--slate);
+  border-radius: 26px;
+  box-shadow:
+    0 1px 2px rgb(10 12 15 / 0.25),
+    0 18px 40px -18px rgb(10 12 15 / 0.45);
+}
+
+/* Screenshot zone: height-driven on mobile so screenshot and caption
+   fit one screen together; aspect box shared exactly with the SVG. */
+.wt-stage {
+  position: relative;
+  justify-self: center;
+  height: min(44dvh, 430px);
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 1280 / 2048;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #eef3f6;
+}
+
+.wt-figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.wt-figure:not([hidden]) {
+  animation: wt-figure-in 320ms var(--ease-out);
+}
+
+@keyframes wt-figure-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.wt-figure picture,
+.wt-figure img,
+.wt-figure svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wt-figure img {
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.wt-figure[hidden] {
+  display: none;
+}
+
+/* Hand-drawn annotation layer (classes emitted by annotation-renderer.js) */
+.wt-overlay {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wt-deco-line {
+  fill: none;
+  stroke: #8098a8;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.wt-leader {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wt-arrowhead {
+  fill: var(--ember);
+}
+
+.wt-target-dot {
+  fill: var(--ember);
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.wt-mark {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.wt-pin-badge {
+  fill: #7d94a6;
+  stroke: #fff;
+  stroke-width: 6;
+}
+
+.wt-pin.is-active .wt-pin-badge {
+  fill: var(--ember);
+}
+
+.wt-pin-num {
+  fill: #fff;
+  font-family: var(--font-body);
+  font-size: 44px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* ---------- Caption docked INSIDE the frame ---------- */
+.wt-caption {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+}
+
+.wt-caption.is-swapping .wt-caption-title,
+.wt-caption.is-swapping .wt-caption-body,
+.wt-caption.is-swapping .wt-caption-kicker {
+  animation: wt-caption-in 260ms var(--ease-out);
+}
+
+@keyframes wt-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wt-caption-kicker {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-hand);
+  font-size: 1.3125rem;
+  line-height: 1.15;
+  color: var(--ice-deep);
+}
+
+.wt-caption-title {
+  font-size: 1.25rem;
+  margin: 0 0 0.375rem;
+  min-height: 2.3em; /* two lines, so the caption never jumps */
+}
+
+.wt-caption-body {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.55;
+  min-height: 4.65em; /* three lines reserved */
+}
+
+/* Progress bar: where you are in the whole tour */
+.wt-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--paper-blue);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin-top: var(--space-3);
+}
+
+.wt-progress-bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--ember);
+  transition: width 450ms var(--ease-out);
+}
+
+/* Step counter on the left, Play toggle on the right */
+.wt-caption-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.wt-step-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.wt-play-btn {
+  flex: none;
+  min-height: 48px;
+  padding: 0.625rem 1.25rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.wt-play-btn:hover:not(:disabled) {
+  background: #1c2129;
+}
+
+.wt-play-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Back and Next step: two big, obvious buttons */
+.wt-nav-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.wt-nav-btn {
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid var(--ink);
+  transition:
+    background-color 160ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
+.wt-nav-btn.wt-back {
+  background: transparent;
+  color: var(--ink);
+}
+
+.wt-nav-btn.wt-back:hover:not(:disabled) {
+  background: var(--paper-blue);
+}
+
+.wt-nav-btn.wt-next {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.wt-nav-btn.wt-next:hover:not(:disabled) {
+  background: #1c2129;
+}
+
+.wt-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Very short viewports: shrink the screenshot so the whole frame fits */
+@media (max-height: 41rem) {
+  .wt-stage {
+    height: min(38dvh, 430px);
+  }
+}
+
+.wt-motion-note {
+  margin: var(--space-2) 0 0;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-s);
+  background: var(--paper-blue);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ---------- Desktop: landscape tablet, caption beside screenshot ---------- */
+@media (min-width: 64rem) {
+  .wt-tablet {
+    grid-template-columns: auto 1fr;
+    align-items: stretch;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border-radius: 32px;
+  }
+
+  .wt-stage {
+    justify-self: start;
+    height: min(58dvh, 560px);
+    max-width: 100%;
+  }
+
+  .wt-caption {
+    justify-content: center;
+    padding: var(--space-5);
+    border-radius: 20px;
+  }
+
+  .wt-caption-title {
+    font-size: 1.5rem;
+  }
+
+  .wt-caption-body {
+    font-size: 1.0625rem;
+    min-height: 6.2em;
+  }
+}

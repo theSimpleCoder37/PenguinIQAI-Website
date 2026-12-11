@@ -1,0 +1,21 @@
+{
+  "name": "penguiniq-ai-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PenguinIQ AI — official website. Your textbook. Your AI study companion.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:function": "node --test functions/download.test.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2"
+  }
+}
