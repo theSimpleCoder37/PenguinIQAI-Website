@@ -38,8 +38,8 @@ All visitor-facing configuration lives in **`src/content/config.js`**:
 | Setting | Where | Notes |
 | --- | --- | --- |
 | `TUTORIAL_URL` | `src/content/config.js` | YouTube “get a free Gemini key” tutorial (live now, mirrored in `index.html`). If the video changes, update both places. |
-| `RELEASE_READY` | `src/content/config.js` | `false` until the first signed stable APK is on GitHub Releases. While `false`, Download buttons scroll to the download section’s release-pending state. Set `true` when the APK exists and buttons point to `/download`. |
-| `EXPECTED_APK_ASSET_NAME` | `src/content/config.js` **and** Cloudflare env var `EXPECTED_APK_ASSET_NAME` in `functions/download.js` | Exact signed-APK filename the release workflow uploads (default `PenguinIQ-Android.apk`). Agree this name with the release agent before enabling downloads. The `/download` Function redirects **only** to an asset with exactly this name. |
+| `RELEASE_READY` | `src/content/config.js` | `true` since v1.0 was published. Download buttons point to `/download`, which always resolves the latest stable release's APK. |
+| `EXPECTED_APK_ASSET_NAME` | `src/content/config.js` **and** Cloudflare env var `EXPECTED_APK_ASSET_NAME` in `functions/download.js` | Preferred signed-APK filename on GitHub Releases (default `PenguinIQAI-v1.0.apk`). The `/download` Function always resolves the **latest** stable release: it uses this exact asset when present, otherwise the release's single non-debug `.apk`, and redirects straight to the file so the download starts immediately. |
 
 Never put secrets, API keys, keystores or tokens in this repository. The
 website never asks for a visitor’s Gemini key — keys belong only inside the
@@ -52,8 +52,10 @@ PenguinIQ AI app, on the student’s phone.
 1. Fetches `https://api.github.com/repos/theSimpleCoder37/PenguinIQAI/releases/latest`
    (public, no token) with an 8-second timeout.
 2. Validates the release is published, not a draft, not a prerelease.
-3. Finds the asset whose name exactly equals `EXPECTED_APK_ASSET_NAME`
-   (env var overrides the default).
+3. Picks the asset named `EXPECTED_APK_ASSET_NAME` (env var overrides the
+   default) when present; otherwise the release's single non-debug `.apk`
+   asset. Several candidate APKs with no preferred match fall back safely
+   instead of guessing.
 4. Validates the asset URL is HTTPS on `github.com` under this repo’s
    `/releases/download/` path, then `302`-redirects to it. The APK is never
    proxied through the Function.
@@ -157,21 +159,21 @@ WOFF2 via Fontsource packages (OFL-1.1; licence texts in
 - `/download` Function: 6/6 mocked-response tests pass.
 - Production build succeeds; `dist/` verified via `vite preview`.
 
-## Deployment (later — not done yet)
+## Deployment (live)
 
-1. Create/push the GitHub repository for this folder (owner’s agent).
-2. Create a Cloudflare Pages project named `penguiniq` if available,
-   build command `npm run build`, output `dist`.
-3. Confirm the `penguiniq.pages.dev` URL; update `public/sitemap.xml` and
-   add the canonical URL in `index.html` once confirmed.
-4. When the release workflow publishes the first signed APK: agree the exact
-   asset filename, set `EXPECTED_APK_ASSET_NAME` (env var and/or
-   `src/content/config.js`), set `RELEASE_READY = true`, rebuild and verify
-   `/download` end-to-end. Until then the site honestly shows
-   “Android release is being prepared” with a link to GitHub Releases.
+1. GitHub: `theSimpleCoder37/PenguinIQAI-Website`, branch `main`.
+2. Cloudflare Pages project `penguiniq` (Git-connected): build command
+   `npm run build`, output `dist`. Live at `https://penguiniq.pages.dev`;
+   every push to `main` auto-deploys.
+3. First signed APK (v1.0, `PenguinIQAI-v1.0.apk`) is published on the app
+   repo and `RELEASE_READY = true`; the download section shows the live
+   download buttons. The Function always resolves the latest stable
+   release, so later APK releases need **no** website change: the download
+   button keeps pointing at the newest APK file and the browser downloads
+   it directly. If a custom domain is added later, update
+   `public/sitemap.xml` and the canonical URL in `index.html`.
 5. The YouTube tutorial is live: `TUTORIAL_URL` in `src/content/config.js`
    (mirrored in `index.html` setup step 2). If the video ever changes,
    update both and rebuild.
 
-This repository state is local-only: no remote was created, nothing was
-committed, pushed or deployed, and no APK/signing material is present.
+No APK, keystore or other signing material is present in this repository.

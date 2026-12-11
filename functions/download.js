@@ -8,10 +8,14 @@
  *  - Repository: theSimpleCoder37/PenguinIQAI (public)
  *  - Endpoint:   GET https://api.github.com/repos/.../releases/latest
  *                (latest = newest published, non-draft, non-prerelease)
- *  - Asset:      exactly EXPECTED_APK_ASSET_NAME (env var or default below).
- *                No other .apk is ever selected, and the redirect target is
- *                never taken from the request — only from the validated
- *                GitHub release payload.
+ *  - Asset:      the preferred EXPECTED_APK_ASSET_NAME (env var or default
+ *                below) when the latest release contains it; otherwise the
+ *                release's single non-debug .apk asset. So /download always
+ *                points at the newest release's APK and the browser
+ *                downloads that file directly. If several candidate APKs
+ *                exist with no preferred match, we never guess: fall back.
+ *                The redirect target is never taken from the request, only
+ *                from the validated GitHub release payload.
  *  - The APK itself is NOT proxied through this Function.
  *
  * Failure behaviour: any problem (API down/timeout, non-2xx, invalid JSON,
@@ -25,7 +29,7 @@
 const REPO = 'theSimpleCoder37/PenguinIQAI';
 const LATEST_RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`;
 const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
-const DEFAULT_ASSET_NAME = 'PenguinIQ-Android.apk';
+const DEFAULT_ASSET_NAME = 'PenguinIQAI-v1.0.apk';
 const TIMEOUT_MS = 8000;
 
 function fallback() {
@@ -98,10 +102,29 @@ export async function onRequestGet(context) {
     return fallback();
   }
 
-  const asset = release.assets.find(
-    (a) => a && typeof a === 'object' && a.name === expectedName,
+  const isUsable = (a) =>
+    a &&
+    typeof a === 'object' &&
+    typeof a.name === 'string' &&
+    isAllowedAssetUrl(a.browser_download_url);
+
+  // Preferred exact asset name first (contract with the release workflow).
+  let asset = release.assets.find(
+    (a) => isUsable(a) && a.name === expectedName,
   );
-  if (!asset || !isAllowedAssetUrl(asset.browser_download_url)) {
+
+  // Otherwise: the latest release's only candidate APK (debug/test/
+  // unsigned builds are never served). Ambiguity falls back safely.
+  if (!asset) {
+    const candidates = release.assets.filter(
+      (a) =>
+        isUsable(a) &&
+        /\.apk$/i.test(a.name) &&
+        !/debug|test|unsigned/i.test(a.name),
+    );
+    asset = candidates.length === 1 ? candidates[0] : null;
+  }
+  if (!asset) {
     return fallback();
   }
 

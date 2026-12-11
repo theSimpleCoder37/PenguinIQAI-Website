@@ -84,11 +84,9 @@ function initReveal() {
 /* ---------------- Download state + tutorial + year ---------------- */
 function initDownloadAndTutorial() {
   const linkNodes = document.querySelectorAll('[data-download-link]');
-  const pending = document.querySelector('[data-download-pending]');
   const ready = document.querySelector('[data-download-ready]');
   if (RELEASE_READY) {
     linkNodes.forEach((node) => node.setAttribute('href', '/download'));
-    if (pending) pending.hidden = true;
     if (ready) ready.hidden = false;
   }
 

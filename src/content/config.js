@@ -11,18 +11,19 @@
 export const TUTORIAL_URL = 'https://youtube.com/shorts/evXCdiNwEiQ';
 
 // 2) Android APK download.
-//    RELEASE_READY stays false until the first signed stable APK is published
-//    by the release workflow. While false, Download buttons point to the
-//    #download section, which honestly shows a release-pending state.
-//    Set to true once the signed APK exists on GitHub Releases.
-export const RELEASE_READY = false;
+//    RELEASE_READY is true since v1.0 (`PenguinIQAI-v1.0.apk`) was
+//    published on GitHub Releases. Download buttons point to /download,
+//    which always resolves the latest stable release's APK file.
+export const RELEASE_READY = true;
 
-// 3) Exact filename of the signed APK asset uploaded to every stable
-//    GitHub Release. The /download Function redirects ONLY to an asset with
-//    exactly this name — never an arbitrary .apk.
+// 3) Preferred filename of the signed APK asset on GitHub Releases. The
+//    /download Function always resolves the LATEST stable release: it uses
+//    this exact asset name when present, otherwise the release's single
+//    non-debug .apk, and redirects straight to that file so the browser
+//    downloads the APK immediately (never via the Releases page).
 //    Can also be overridden on Cloudflare with the EXPECTED_APK_ASSET_NAME
 //    environment variable (see functions/download.js).
-export const EXPECTED_APK_ASSET_NAME = 'PenguinIQ-Android.apk';
+export const EXPECTED_APK_ASSET_NAME = 'PenguinIQAI-v1.0.apk';
 
 export const LINKS = {
   releases: 'https://github.com/theSimpleCoder37/PenguinIQAI/releases',
