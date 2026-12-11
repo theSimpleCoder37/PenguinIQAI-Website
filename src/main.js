@@ -90,6 +90,45 @@ function initDownloadAndTutorial() {
     if (ready) ready.hidden = false;
   }
 
+  // Start the APK download in the background (hidden iframe) so the
+  // visitor stays on this page: no new tab, no navigation away. The
+  // browser shows its own native "download started" popup. Modified
+  // clicks (Ctrl/Cmd/shift/middle) keep their normal new-tab behaviour,
+  // and without JS the plain /download links still work as fallback.
+  linkNodes.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0
+      ) {
+        return;
+      }
+      let pathname = '';
+      try {
+        pathname = new URL(link.href).pathname;
+      } catch {
+        return;
+      }
+      if (pathname !== '/download') return;
+      event.preventDefault();
+      document
+        .querySelectorAll('[data-apk-download-frame]')
+        .forEach((frame) => frame.remove());
+      const frame = document.createElement('iframe');
+      frame.setAttribute('data-apk-download-frame', '');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('tabindex', '-1');
+      frame.style.cssText =
+        'position:fixed;width:0;height:0;border:0;opacity:0;pointer-events:none';
+      frame.src = '/download';
+      document.body.appendChild(frame);
+      window.setTimeout(() => frame.remove(), 30000);
+    });
+  });
+
   const params = new URLSearchParams(window.location.search);
   if (params.get('download') === 'unavailable') {
     const err = document.querySelector('[data-download-error]');
