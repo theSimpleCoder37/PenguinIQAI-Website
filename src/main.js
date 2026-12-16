@@ -66,7 +66,18 @@ function initReveal() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
     return; // CSS default keeps everything visible; nothing to do
   }
-  nodes.forEach((n) => n.classList.add('reveal-init'));
+
+  // Stagger the direct children of each reveal block so a section enters
+  // as a short cascade instead of one flat fade. Delay is capped so long
+  // lists never feel sluggish.
+  nodes.forEach((n) => {
+    n.classList.add('reveal-init');
+    [...n.children].forEach((child, i) => {
+      child.classList.add('reveal-child');
+      child.style.setProperty('--reveal-i', String(Math.min(i, 6)));
+    });
+  });
+
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {

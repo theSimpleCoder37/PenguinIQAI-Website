@@ -166,3 +166,25 @@ footer[id] {
     transform: none !important;
   }
 }
+
+/* Staggered children of a reveal block (--reveal-i is set by main.js). */
+.reveal-init > .reveal-child {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 70ms);
+}
+
+.reveal-init.in > .reveal-child {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-init > .reveal-child {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -603,3 +603,164 @@
     padding-block: 1.125rem;
   }
 }
+
+/* ============================================================
+   Visual premium pass 2 — mobile-first polish & motion
+   ============================================================ */
+
+/* Section eyebrows: tiny caps label above every heading */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 var(--space-2);
+  padding: 0.3125rem 0.75rem;
+  background: var(--paper-blue);
+  border: 1px solid rgb(14 107 125 / 0.18);
+  border-radius: var(--radius-full);
+  color: var(--ice-deep);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--ember);
+}
+
+.section-eyebrow-center {
+  margin-inline: auto;
+  justify-content: center;
+}
+
+/* Hero mascot: framed in a soft notebook card with a floating ring */
+.hero-visual {
+  display: grid;
+  justify-items: center;
+}
+
+.hero-mascot-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: min(72vw, 270px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(120% 120% at 30% 20%, var(--white) 0%, var(--belly) 55%, var(--paper-blue) 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-m);
+  animation: mascot-float 7s var(--ease-out) infinite;
+}
+
+.hero-mascot-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: calc(var(--radius-l) + 10px);
+  border: 2px dashed rgb(14 107 125 / 0.28);
+  pointer-events: none;
+}
+
+.hero-mascot {
+  width: 78%;
+  height: auto;
+  filter: drop-shadow(0 14px 22px rgb(10 12 15 / 0.16));
+}
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* Primary CTA spans full width on phones: thumb-friendly */
+@media (max-width: 47.999rem) {
+  .btn-block-mobile {
+    width: 100%;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* What-you-gets: card the benefits on phones, plain columns on desktop */
+@media (max-width: 47.999rem) {
+  .benefits-list {
+    gap: var(--space-3);
+  }
+
+  .benefit {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: var(--space-3);
+    box-shadow: var(--shadow-s);
+  }
+}
+
+/* Steps: connect the three setup steps with a dotted spine on mobile */
+@media (max-width: 47.999rem) {
+  .steps {
+    position: relative;
+  }
+
+  .step {
+    position: relative;
+    padding-bottom: var(--space-4);
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    top: 2.75rem;
+    bottom: 0.25rem;
+    border-left: 2px dotted var(--line-strong);
+  }
+
+  .step-num {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+}
+
+/* Final section: gentle ember glow behind the mascot */
+.final-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.final-mascot {
+  position: relative;
+  z-index: 1;
+}
+
+.final-section::before {
+  content: '';
+  position: absolute;
+  top: -6rem;
+  left: 50%;
+  width: 22rem;
+  height: 22rem;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(128 211 230 / 0.22), transparent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mascot-card {
+    animation: none;
+  }
+}
