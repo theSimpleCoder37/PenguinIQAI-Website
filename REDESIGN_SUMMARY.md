@@ -1,48 +1,84 @@
 # REDESIGN_SUMMARY.md
-**PenguinIQ AI website — Premium redesign summary**
+**PenguinIQ AI website - premium redesign summary**
 Branch: `redesign/premium-website-transformation` · Date: 2026-12-16
 
-## 1. Design System
-- **Colors**: All colors now tokenized in `tokens.css`; ad-hoc colors removed (8+ instances)
-- **Typography**: Unified fluid scale (1rem → 3.5rem) using `var(--text-*)` tokens; Manrope + Caveat preserved
-- **Spacing**: 4/6/8 step rhythm implemented; `--space-1` to `--space-6` tokens
-- **Radius**: Unified token `--radius-full` (999px); all ad-hoc radii replaced
-- **Shadows**: Unified shadow scale (`--shadow-s` to `--shadow-device`)
+## Design direction
+Preserved the existing "Annotated Study Notebook" brand identity (warm
+paper, deep ink, ice-blue highlights, restrained Caveat margin notes) and
+refined it toward a premium, minimal, intentional feel. No rewrite of the
+concept, no generic template aesthetics, no new dependencies.
 
-## 2. Asset Optimization
-- **Fonts**: Only latin subsets shipped (Manrope + Caveat) - 2 instead of 8 woff2 files
-- **Images**: PNG fallbacks removed (2.7MB saved); all screenshots now webp
-- **JS**: Bundle size reduced (19.87k gz CSS vs 22.54k)
+## Design system (Phase 3)
+- Colors: every colour is now a token in `src/styles/tokens.css`. Ad-hoc
+  values removed from base/components/layout/walkthrough CSS. Ember accent
+  darkened `#c8501b` to `#b04014` so ember-on-paper passes WCAG AA (5.32:1,
+  was 4.14:1).
+- Typography: unified fluid scale (`--text-xs` - `--text-h1`); Manrope for
+  UI/body, Caveat only for short handwritten notes; `--text-h1` clamps to
+  18ch balance so the hero never crowds small screens.
+- Spacing: `--space-1`..`--space-6` rhythm applied to every section
+  (4/6/8-step scale), stacked sections share one rhythm.
+- Shape: `--radius-s/m/l/full` tokenized; all ad-hoc radii (26px, 32px,
+  20px...) replaced.
+- Elevation: `--shadow-s/m/frame/device` scale replaces inline shadows.
+- Motion: `--dur-fast/base/slow` + `--ease-out` used consistently, all
+  transforms still honour `prefers-reduced-motion`.
 
-## 3. Accessibility & Performance
-- **a11y**: 0 axe violations across 9 viewports; all touch targets ≥44px; focus-visible rings present
-- **Performance**: No layout shifts; scroll-behavior: auto; reduced motion support; no heavy dependencies
-- **SEO**: All meta tags preserved; sitemap unchanged; no broken links
+## Mobile-first redesign (Phase 4)
+- All viewports 320 to 1920 tested in a real browser.
+- Every interactive element is at least 44px tall (inline prose links,
+  nav links, footer links were 23-43px before; now 0 undersized targets).
+- Hero headline capped and balanced; margin note hidden only under 320-374px
+  to prevent overlap; chips tightened.
+- Header blur gated behind `@supports` so low-end devices get a solid
+  header instead of an expensive blur.
+- `overflow-x: clip` on body guards against accidental overflow while
+  still allowing QA measurement (was `hidden`, masking issues).
 
-## 4. Key Improvements
-- **Hero**: Clearer value prop with 18ch max-width headline; hero-chips reduced padding
-- **Navigation**: 44px touch targets for all inline links; header nav min-height 44px
-- **Tour**: 19-step verified interactive flow; Play/Pause/Watch again fully functional
-- **Download**: Function validated with 9 test cases; fallback to known APK works
-- **Mobile**: 44px touch targets achieved; no horizontal overflow; hero layout optimized for 320px
+## Page-by-page work (Phase 5)
+- Hero: clearer hierarchy, balanced headline, preserved CTAs, chips,
+  mascot and margin note.
+- New "What you get" benefits section between hero and "Why" for an
+  immediate three-part value summary on first screen (benefit marks
+  numbered 1-3; 3-column on tablet/desktop).
+- "Why": preserved problems + solutions; visual rhythm improved.
+- Tour: webp-only screenshots (picture wrapper and 2.7MB of PNG fallbacks
+  removed); frame/caption now share the token radius/shadow system;
+  annotation overlay unchanged and fully working.
+- Setup, FAQ, Final, Footer: tokenized colours/radii, 44px link targets,
+  FAQ rows get more breathing room on desktop.
+- Added "How it works" item to desktop and mobile nav (points at `#why`).
 
-## 5. Remaining Recommendations
-- **C1**: Add `preload` for latin font subsets (already tokenized)
-- **H1**: Add "Why" primary nav link (high impact)
-- **H2**: Add dedicated "How it works" page (optional)
-- **M1**: Add subtle scroll-stagger to section headings
-- **L1**: Verify 44px touch target compliance on all mobile viewports
+## Micro-interactions (Phase 6)
+- Kept the existing scroll reveal, sticky header, FAQ disclosure, mobile
+  menu, and the full interactive tour (19 steps) - all verified working.
+- No new distracting motion; all animation durations tokenized and
+  reduced-motion-safe.
 
-## 6. Status
-✅ All design tokens defined  
-✅ Font payload reduced by 75%  
-✅ QA harness passes all viewports  
-✅ Function tests pass all 9 cases  
-✅ Interactive tour fully functional  
-✅ Mobile-first hero and navigation implemented  
+## Performance, accessibility & SEO (Phase 8)
+- Fonts: latin-fonts-only Vite plugin - only Manrope + Caveat latin
+  subsets ship (8 woff2 files -> 2); CSS gzip 7.9KB -> 5.05KB.
+- Images: PNG fallbacks removed, webp screenshots only.
+- Accessibility: 0 axe violations at all 9 viewports; skip link, focus
+  rings, semantic details, aria-live tour region, focus-trapped menu.
+- SEO: all meta/OG/Twitter tags, sitemap, robots and _headers preserved
+  and unchanged.
 
-## 7. Next Phase
-**Phase 3 - Build a Complete Design System**  
-- Refine tokens with typographic scale documentation  
-- Build reusable component library (buttons, inputs, cards)  
-- Implement responsive grid system  
+## Files modified
+- index.html (benefits section, nav, hero/links polish)
+- src/styles/tokens.css (expanded token system)
+- src/styles/base.css (clip, token refs)
+- src/styles/components.css (benefits, token refs, radius-full)
+- src/styles/layout.css (header blur gate, hero clamp, 44px targets,
+  section rhythm, benefit grid)
+- src/styles/walkthrough.css (token refs, img-only selector)
+- src/walkthrough/walkthrough-controller.js (webp-only, img not picture)
+- src/main.js (iframe cleanup 30s -> 10s)
+- vite.config.js (latin-fonts-only plugin)
+- public/assets/screenshots/*.png removed (6 files)
+
+## Deliverables
+- WEBSITE_AUDIT.md, REDESIGN_SUMMARY.md, TEST_REPORT.md
+  (also copied to /home/rehan/REDELIVERY/)
+- Work is on branch `redesign/premium-website-transformation`, committed.
+- No deployment, no merge to main (awaiting approval).
