@@ -34,9 +34,17 @@
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgb(247 244 236 / 0.92);
-  backdrop-filter: blur(8px);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
+}
+
+/* Blur only where the browser can do it cheaply; low-end devices keep
+   the solid paper header instead of a blurry, expensive one. */
+@supports (backdrop-filter: blur(8px)) {
+  .site-header {
+    background: var(--header-bg);
+    backdrop-filter: blur(8px);
+  }
 }
 
 .header-inner {
@@ -83,10 +91,10 @@
   color: var(--ink);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.9375rem;
-  padding-block: 0.625rem;
+  font-size: var(--text-sm);
+  padding-block: 0.75rem;
   border-bottom: 2px solid transparent;
-  transition: border-color 160ms var(--ease-out);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .main-nav a:hover {
@@ -118,7 +126,7 @@
   color: var(--ink);
   text-decoration: none;
   font-weight: 600;
-  font-size: 1.0625rem;
+  font-size: var(--text-md);
 }
 
 .menu-btn {
@@ -190,15 +198,15 @@
   margin: 0 0 var(--space-3);
   padding: 0.3125rem 0.75rem;
   background: var(--paper-blue);
-  border-radius: 999px;
-  font-size: clamp(0.6875rem, 2.8vw, 0.8125rem);
+  border-radius: var(--radius-full);
+  font-size: clamp(0.75rem, 2.8vw, 0.8125rem);
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
 .hero h1 {
-  font-size: clamp(1.5rem, 8.6vw, 3.5rem);
+  font-size: var(--text-h1);
   font-weight: 800;
   margin: 0 0 var(--space-3);
   max-width: 16ch;
@@ -230,7 +238,7 @@
 
 .hero-body {
   color: var(--ink-soft);
-  font-size: clamp(1.0625rem, 2.5vw, 1.1875rem);
+  font-size: clamp(var(--text-md), 2.5vw, 1.1875rem);
   margin-bottom: var(--space-4);
   max-width: 60ch;
 }
@@ -258,7 +266,7 @@
   right: -2.5rem;
   bottom: 0.25rem;
   margin: 0;
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   max-width: 9rem;
 }
 
@@ -305,7 +313,7 @@
 }
 
 .solution-title {
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
   margin-bottom: var(--space-3);
 }
 
@@ -320,7 +328,7 @@
   gap: 0.75rem;
   align-items: baseline;
   padding: var(--space-3);
-  background: #fff;
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-m);
 }
@@ -336,7 +344,7 @@
   background: var(--paper-blue);
   color: var(--ice-deep);
   font-weight: 800;
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   transform: translateY(0.1875rem);
 }
 
@@ -378,7 +386,7 @@
   background: var(--ink);
   color: var(--paper);
   font-weight: 800;
-  font-size: 1.0625rem;
+  font-size: var(--text-md);
   margin-top: 0.125rem;
 }
 
@@ -392,7 +400,7 @@
   padding-left: var(--space-3);
   border-left: 3px solid var(--ice-deep);
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
 }
 
 .subjects-row {
@@ -404,7 +412,7 @@
 
 .subjects-label {
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
 }
 
 /* ---------- Final (community + download) ---------- */
@@ -430,13 +438,13 @@
 }
 
 .final-note {
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   color: var(--ink-soft);
   margin-top: var(--space-4);
 }
 
 .final-links {
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -462,7 +470,7 @@
 .footer-inner p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
 }
 
 .footer-links {
@@ -484,7 +492,7 @@
 }
 
 .footer-bottom {
-  font-size: 0.875rem;
+  font-size: var(--text-xs);
   border-top: 1px solid var(--line);
   padding-top: var(--space-3);
   width: 100%;
@@ -492,10 +500,106 @@
 
 .footer-credit {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: var(--text-base);
   margin-top: var(--space-1);
 }
 
 .credit-heart {
   color: var(--ember);
+}
+
+/* ============================================================
+   Premium refinement pass (Phase 2–4)
+   ============================================================ */
+
+/* Section rhythm: one documented vertical scale for every section. */
+.section {
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.section + .section {
+  padding-top: 0; /* stacked sections share one rhythm, no double gap */
+}
+
+.section + .section:not(.tour-section):not(.faq-section):not(.final-section) {
+  padding-top: clamp(3rem, 7vw, 5rem);
+}
+
+/* Hero: keep the headline from ever crowding the viewport edge. */
+.hero h1 {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+@media (max-width: 23.4375rem) {
+  /* 320–374px: slightly tighter hero, no margin-note overlap. */
+  .hero-margin-note {
+    display: none;
+  }
+
+  .hero-chips {
+    gap: 0.375rem;
+  }
+
+  .hero-chips li {
+    font-size: 0.8125rem;
+    padding: 0.375rem 0.6875rem;
+  }
+}
+
+/* Header nav: 44px touch height on every viewport. */
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0;
+}
+
+/* Inline text links inside prose get a comfortable touch target without
+   breaking the sentence flow (the whole link line stays 44px tall). */
+.section a:not(.btn):not(.brand),
+.footer-links a,
+.final-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.final-links a,
+.footer-links a {
+  padding-inline: 0.125rem;
+}
+
+/* Footer: a calmer, clearly grouped close. */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: var(--space-5) var(--space-3);
+}
+
+.footer-inner {
+  gap: var(--space-3);
+}
+
+.footer-links {
+  gap: var(--space-2) var(--space-3);
+}
+
+.footer-links a {
+  min-height: 44px;
+}
+
+/* Final section: tighter, more confident CTA block. */
+.final-section {
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.final-note {
+  margin-bottom: var(--space-2);
+}
+
+/* FAQ: a little more breathing room between rows on large screens. */
+@media (min-width: 48rem) {
+  .faq-item summary {
+    padding-block: 1.125rem;
+  }
 }

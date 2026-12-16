@@ -18,8 +18,8 @@ body {
   color: var(--ink);
   background: var(--paper);
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgb(128 211 230 / 0.35);
-  overflow-x: hidden;
+  -webkit-tap-highlight-color: var(--tap-highlight);
+  overflow-x: clip; /* guards against accidental overflow without hiding it from QA measurements */
 }
 
 h1,
@@ -31,13 +31,13 @@ h3 {
 }
 
 h2 {
-  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-size: var(--text-h2);
   font-weight: 800;
   margin: 0 0 var(--space-3);
 }
 
 h3 {
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   margin: 0 0 var(--space-1);
 }
@@ -108,7 +108,7 @@ button {
   border-radius: 0 0 var(--radius-s) var(--radius-s);
   font-weight: 700;
   text-decoration: none;
-  transition: top 160ms var(--ease-out);
+  transition: top var(--dur-fast) var(--ease-out);
 }
 
 .skip-link:focus-visible {
@@ -124,7 +124,7 @@ footer[id] {
 /* Handwritten margin notes — decoration only, never body copy */
 .margin-note {
   font-family: var(--font-hand);
-  font-size: 1.5rem;
+  font-size: var(--text-hand-lg);
   line-height: 1.2;
   color: var(--ice-deep);
   transform: rotate(-2deg);
@@ -139,8 +139,8 @@ footer[id] {
   opacity: 0;
   transform: translateY(14px);
   transition:
-    opacity 560ms var(--ease-out),
-    transform 560ms var(--ease-out);
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
 }
 
 .reveal-init.in {

@@ -125,7 +125,7 @@ function initDownloadAndTutorial() {
         'position:fixed;width:0;height:0;border:0;opacity:0;pointer-events:none';
       frame.src = '/download';
       document.body.appendChild(frame);
-      window.setTimeout(() => frame.remove(), 30000);
+      window.setTimeout(() => frame.remove(), 10000);
     });
   });
 

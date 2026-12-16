@@ -55,22 +55,20 @@ export function initWalkthrough(root) {
     fig.dataset.screen = screen.id;
     fig.hidden = si !== 0;
 
-    const picture = document.createElement('picture');
-    const source = document.createElement('source');
-    source.type = 'image/webp';
-    source.srcset = `/assets/screenshots/${screen.file}.webp`;
+    // WebP only: the site targets Android 8.0+ (Chrome 58+), and every
+    // browser in that range supports WebP. Dropping the PNG fallbacks
+    // saved ~2.7MB of dead payload (WEBSITE_AUDIT.md C1).
     const img = document.createElement('img');
-    img.src = `/assets/screenshots/${screen.file}.png`;
+    img.src = `/assets/screenshots/${screen.file}.webp`;
+    img.type = 'image/webp';
     img.alt = screen.alt;
     img.width = 1280;
     img.height = 2048;
     img.decoding = 'async';
     img.loading = si === 0 ? 'eager' : 'lazy';
     if (si === 0) img.setAttribute('fetchpriority', 'high');
-    picture.append(source, img);
-
     const { svg, setActive } = buildOverlay(screen, { reducedMotion });
-    fig.append(picture, svg);
+    fig.append(img, svg);
     stage.appendChild(fig);
     return { fig, img, setActive };
   });
