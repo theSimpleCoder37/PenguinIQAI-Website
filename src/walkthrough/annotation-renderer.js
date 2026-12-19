@@ -80,7 +80,7 @@ export function buildOverlay(screen, { reducedMotion = false } = {}) {
   const pins = el('g', { class: 'wt-pins' });
   screen.annotations.forEach((ann, i) => {
     const g = el('g', { class: 'wt-pin', 'data-pin': String(i) });
-    g.appendChild(el('circle', { cx: ann.pin.x, cy: ann.pin.y, r: 37, class: 'wt-pin-badge' }));
+    g.appendChild(el('circle', { cx: ann.pin.x, cy: ann.pin.y, r: 48, class: 'wt-pin-badge' }));
     const text = el('text', {
       x: ann.pin.x,
       y: ann.pin.y,
@@ -123,7 +123,7 @@ export function buildOverlay(screen, { reducedMotion = false } = {}) {
 
     // Arrowhead at the target, oriented along the curve end.
     const head = el('path', {
-      d: 'M 0 0 L -34 -15 L -34 17 Z',
+      d: 'M 0 0 L -44 -20 L -44 22 Z',
       class: 'wt-arrowhead',
     });
     const angle = Math.atan2(ann.target.y - ann.pin.y, ann.target.x - ann.pin.x) * (180 / Math.PI);
@@ -132,7 +132,7 @@ export function buildOverlay(screen, { reducedMotion = false } = {}) {
 
     // Small ring exactly on the target point.
     active.appendChild(el('circle', {
-      cx: ann.target.x, cy: ann.target.y, r: 13, class: 'wt-target-dot',
+      cx: ann.target.x, cy: ann.target.y, r: 16, class: 'wt-target-dot',
     }));
 
     const mark = ann.mark;

@@ -127,3 +127,46 @@ the Cloudflare Function were preserved.
 - Mobile menu, tour Next step, FAQ open, scroll progress, and sticky
   CTA were exercised in a real Chromium session.
 - axe-core reported no WCAG violations on mobile or desktop.
+
+## Tablet tour alignment + site polish — 2026-12-19
+
+### Tour positions (measured, not guessed)
+- OCR (tesseract) bounding boxes plus pixel-band scans measured every
+  annotated element on all six 1280x2048 screenshots: home card titles
+  (y 390-449 / 537-596 / 685-744), the Answer Maker pill header, the
+  projectile diagram ink (y 770-1249), the S1-S6 source row
+  (y 1412-1433 / 1477-1492), the Learner Buddy question bubble
+  (y 320-346), the chloroplast diagram labels (y 676-1154), the
+  Hinglish chip (y 1954-1973), the Exercise header and Total-marks line
+  (y 320-343 / 414-433), the Replace-paper band (y 1900-1999), the
+  Settings Gemini key / Today's usage / Theme / Get-a-free-key rows,
+  and the About headings and social-icon band (y 1050-1089).
+- Compared with the old coordinates, arrows were landing 70-470px
+  away from the element they describe (e.g. Home targets were 174-180px
+  off, Exercise marks 430px off, Settings "Get a free key" 473px off,
+  Buddy diagram 303px off). All 19 targets, pins, and marks were moved
+  onto the measured elements, and the Home deco underline now sits on
+  the footer-note band.
+- Browser invariant verified: stage, screenshot, and SVG overlay boxes
+  coincide exactly, and the screenshot uses `object-fit: fill` so the
+  image can never drift from the overlay under a differently-proportioned
+  stage box.
+
+### Tablet preview polish
+- Bezel changed from a flat fill to a subtle panel gradient with a
+  hairline border; the screenshot stage gained a quiet inner ring.
+- Caption gained a hairline border so it reads as a deliberate card
+  inside the frame.
+- Annotation pins enlarged (r 37 -> 48, number 44px -> 58px), arrowhead
+  and target dot enlarged, so they stay legible on a phone-sized stage.
+- The scrolled header now carries a soft shadow, and the hero mascot
+  card uses the deeper frame shadow for a more composed finish.
+
+### Impeccable setup
+- Impeccable installed project-scoped for OpenCode (`.opencode/`),
+  design checks (hooks) enabled (`.impeccable/config.json`, local
+  consent in gitignored `config.local.json`), and `PRODUCT.md`
+  captured from confirmed answers (Class 11 Science students,
+  textbook-first positioning, free/BYOK/Android constraints).
+- `impeccable doctor --json` reported no findings; the design
+  detector reported no issues on the changed UI files.

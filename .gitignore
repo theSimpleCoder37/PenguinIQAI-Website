@@ -3,3 +3,4 @@ dist/
 .DS_Store
 *.log
 .playwright-cli/
+.impeccable/config.local.json

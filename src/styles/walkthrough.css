@@ -62,7 +62,8 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0.625rem;
   padding: 0.625rem;
-  background: var(--slate);
+  background: linear-gradient(145deg, var(--panel-soft), var(--slate) 52%, var(--ink));
+  border: 1px solid var(--line-dark);
   border-radius: var(--radius-tablet);
   box-shadow: var(--shadow-device);
 }
@@ -79,6 +80,7 @@
   border-radius: var(--radius-m);
   overflow: hidden;
   background: var(--stage-bg);
+  box-shadow: 0 0 0 1px var(--stage-ring), var(--shadow-s);
 }
 
 .wt-figure {
@@ -109,7 +111,9 @@
 }
 
 .wt-figure img {
-  object-fit: cover;
+  /* fill (not cover): the screenshot must map 1:1 onto the SVG overlay
+     box, so pins and arrows can never drift from the UI they point at. */
+  object-fit: fill;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -172,7 +176,7 @@
 .wt-pin-num {
   fill: var(--white);
   font-family: var(--font-body);
-  font-size: 44px;
+  font-size: 58px;
   font-weight: 800;
   text-anchor: middle;
   dominant-baseline: central;
@@ -181,6 +185,7 @@
 /* ---------- Caption docked INSIDE the frame ---------- */
 .wt-caption {
   background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: var(--radius-m);
   padding: var(--space-3);
   display: flex;

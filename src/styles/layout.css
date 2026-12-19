@@ -70,6 +70,7 @@
 
 .site-header.is-scrolled {
   border-bottom-color: var(--line);
+  box-shadow: var(--shadow-header);
 }
 
 .header-inner {
@@ -486,7 +487,7 @@
   border-radius: var(--radius-l);
   background: radial-gradient(120% 120% at 30% 20%, var(--white) 0%, var(--belly) 55%, var(--paper-blue) 100%);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-m);
+  box-shadow: var(--shadow-frame);
   animation: mascot-float 8s var(--ease-soft) infinite;
 }
 

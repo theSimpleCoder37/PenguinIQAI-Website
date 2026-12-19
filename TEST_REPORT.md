@@ -80,3 +80,20 @@ performance/accessibility/SEO, testing, refinement and git delivery.
 | `git diff --check` | Pass |
 
 No deployment or merge to `main` was performed.
+
+## Tour alignment + Impeccable QA — 2026-12-19
+
+| Check | Result |
+|---|---|
+| Production build | Pass |
+| Download Function tests | 9/9 pass |
+| Tour steps exercised | All 19 (pin + target measured per step) |
+| Stage / screenshot / SVG boxes | Coincide exactly (mobile + desktop) |
+| Horizontal overflow | None at 390 / 1440 |
+| Console / page errors | None |
+| Tap targets under 44px | None found |
+| axe-core (mobile + desktop) | 0 violations |
+| Impeccable doctor | No findings |
+| Impeccable detector (changed UI files) | No findings (`[]`) |
+
+No deployment or merge to `main` was performed.
