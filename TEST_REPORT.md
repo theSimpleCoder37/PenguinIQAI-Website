@@ -59,3 +59,24 @@ performance/accessibility/SEO, testing, refinement and git delivery.
   so visual QA used measured DOM metrics (overflow, sizes, colors, contrast) rather than
   looking at the images. Screenshots were still captured at every viewport.
 - No deployment was done and no merge to main was made; both await your approval.
+
+## Premium refinement QA — 2026-12-19
+
+| Check | Result |
+|---|---|
+| Production build | Pass |
+| Download Function tests | 9/9 pass |
+| Viewports checked | 320, 390, 768, 1440 |
+| Horizontal overflow | None |
+| Console / page errors | None |
+| `h1` count | Exactly 1 |
+| Visible targets under 44px | None found |
+| Mobile menu (`aria-expanded`) | Works |
+| Tour Next step | Step 1 → Step 2 |
+| FAQ interaction | Opens correctly |
+| Sticky mobile CTA | Appears after hero scroll (`is-visible`) |
+| Header scroll progress | `--scroll-p` updates on scroll |
+| axe-core (mobile + desktop) | 0 violations |
+| `git diff --check` | Pass |
+
+No deployment or merge to `main` was performed.

@@ -244,6 +244,26 @@ export function initWalkthrough(root) {
     else if (event.key === 'End') { event.preventDefault(); stopTour(); goToStep(TOTAL - 1); }
   });
 
+  // Swipe on the stage (mobile-first: thumb navigation, no buttons needed)
+  let touchStartX = null;
+  let touchStartY = null;
+  stage.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    touchStartX = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      stopTour();
+      if (dx < 0) nextStep(); else prevStep();
+    }
+  }, { passive: true });
+
   render(false);
 
   return {

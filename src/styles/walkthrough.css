@@ -22,6 +22,9 @@
   overflow-x: auto;
   scrollbar-width: none;
   padding: 0.25rem 0.125rem 0.75rem;
+  /* Fade the right edge: hints the tab row scrolls sideways */
+  -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, black 90%, transparent 100%);
 }
 
 .wt-tabs::-webkit-scrollbar {
@@ -60,10 +63,8 @@
   gap: 0.625rem;
   padding: 0.625rem;
   background: var(--slate);
-  border-radius: 26px;
-  box-shadow:
-    0 1px 2px rgb(10 12 15 / 0.25),
-    0 18px 40px -18px rgb(10 12 15 / 0.45);
+  border-radius: var(--radius-tablet);
+  box-shadow: var(--shadow-device);
 }
 
 /* Screenshot zone: height-driven on mobile so screenshot and caption
@@ -71,7 +72,7 @@
 .wt-stage {
   position: relative;
   justify-self: center;
-  height: min(44dvh, 430px);
+  height: min(42dvh, 420px);
   width: auto;
   max-width: 100%;
   aspect-ratio: 1280 / 2048;
@@ -277,6 +278,12 @@
   background: var(--ink-hover);
 }
 
+.wt-play-btn:active:not(:disabled),
+.wt-nav-btn:active:not(:disabled),
+.wt-tab:active {
+  transform: scale(0.98);
+}
+
 .wt-play-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -325,6 +332,20 @@
   cursor: default;
 }
 
+.wt-keys-hint {
+  display: none;
+  margin: var(--space-2) 0 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--paper-soft);
+}
+
+@media (min-width: 64rem) {
+  .wt-keys-hint {
+    display: block;
+  }
+}
+
 /* Very short viewports: shrink the screenshot so the whole frame fits */
 @media (max-height: 41rem) {
   .wt-stage {
@@ -349,7 +370,7 @@
     align-items: stretch;
     gap: var(--space-4);
     padding: var(--space-4);
-    border-radius: 32px;
+    border-radius: var(--radius-tablet-lg);
   }
 
   .wt-stage {

@@ -8,6 +8,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 body {
@@ -31,8 +32,11 @@ h3 {
 }
 
 h2 {
+  font-family: var(--font-display);
   font-size: var(--text-h2);
-  font-weight: 800;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
   margin: 0 0 var(--space-3);
 }
 
@@ -45,6 +49,7 @@ h3 {
 p {
   margin: 0 0 var(--space-2);
   max-width: 68ch;
+  text-wrap: pretty; /* avoid orphans at line ends */
 }
 
 a {
@@ -121,7 +126,7 @@ footer[id] {
   scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 
-/* Handwritten margin notes — decoration only, never body copy */
+/* Handwritten margin notes: decoration only, never body copy */
 .margin-note {
   font-family: var(--font-hand);
   font-size: var(--text-hand-lg);
@@ -134,16 +139,31 @@ footer[id] {
   display: none !important;
 }
 
-/* Scroll-reveal entrance — class added by JS only, so no-JS stays visible */
+/* Scroll-reveal entrance: class added by JS only, so no-JS stays visible */
 .reveal-init {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(18px);
   transition:
     opacity var(--dur-slow) var(--ease-out),
     transform var(--dur-slow) var(--ease-out);
 }
 
 .reveal-init.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered children of a reveal block (--reveal-i is set by main.js). */
+.reveal-init > .reveal-child {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 70ms);
+}
+
+.reveal-init.in > .reveal-child {
   opacity: 1;
   transform: none;
 }
@@ -161,28 +181,7 @@ footer[id] {
     animation-iteration-count: 1 !important;
   }
 
-  .reveal-init {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-/* Staggered children of a reveal block (--reveal-i is set by main.js). */
-.reveal-init > .reveal-child {
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity var(--dur-slow) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
-  transition-delay: calc(var(--reveal-i, 0) * 70ms);
-}
-
-.reveal-init.in > .reveal-child {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
+  .reveal-init,
   .reveal-init > .reveal-child {
     opacity: 1 !important;
     transform: none !important;

@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^5.3.1",
-    "@fontsource-variable/manrope": "^5.3.2"
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1"
   }
 }

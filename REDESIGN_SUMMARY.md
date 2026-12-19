@@ -82,3 +82,48 @@ concept, no generic template aesthetics, no new dependencies.
   (also copied to /home/rehan/REDELIVERY/)
 - Work is on branch `redesign/premium-website-transformation`, committed.
 - No deployment, no merge to main (awaiting approval).
+
+## Premium refinement — 2026-12-19
+
+This pass builds directly on the approved Notebook direction rather than
+replacing it. All existing content, download flow, tour behaviour, and
+the Cloudflare Function were preserved.
+
+### Mobile-first completion
+- The hero mascot now appears on phones (smaller, below the copy)
+  instead of being hidden below 480px, so the brand personality is
+  present on the primary mobile canvas.
+- A sticky mobile download bar appears after the hero, hides when the
+  final download section is reached, respects safe-area insets, and
+  stays hidden without JavaScript.
+- The tour stage is slightly taller on mobile and now supports
+  horizontal swipe navigation in addition to Back/Next, tabs, Play,
+  and keyboard controls.
+
+### Desktop / tablet enhancement
+- The footer becomes a two-column composition on wider screens.
+- The Why section has a subtle paper-to-belly wash for a calmer
+  transition between editorial sections.
+- Setup steps now sit on a quiet vertical thread behind their numbers.
+- Tour tabs fade at the right edge to hint horizontal scrolling.
+- A desktop-only keyboard hint documents arrow-key tour navigation.
+
+### Motion and micro-interactions
+- Header now shows a scroll-progress hairline and active-section
+  underline through scrollspy.
+- Buttons gain a tactile pressed scale and stronger focus motion.
+- FAQ uses progressive `::details-content` height animation where the
+  browser supports it; unsupported browsers keep the native toggle.
+- Distracting mascot-ring rotation was removed.
+- Remaining hard-coded tablet radii, shadows, and brand alpha colours
+  were moved into design tokens.
+- Paragraphs use `text-wrap: pretty` to reduce orphan lines.
+
+### Verification
+- Production build passes.
+- Download Function tests: 9/9 pass.
+- Browser QA at 320, 390, 768, and 1440 widths: no horizontal overflow,
+  no console errors, one `h1`, and no visible tap targets under 44px.
+- Mobile menu, tour Next step, FAQ open, scroll progress, and sticky
+  CTA were exercised in a real Chromium session.
+- axe-core reported no WCAG violations on mobile or desktop.

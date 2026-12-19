@@ -23,14 +23,21 @@ function latinFontsOnly() {
     name: 'latin-fonts-only',
     enforce: 'pre',
     transform(code, id) {
-      if (!/\.css$/.test(id) || !id.includes('@fontsource-variable')) return null;
+      if (!/\.css$/.test(id) || !id.includes('@fontsource')) return null;
       const blocks = code.match(/@font-face\s*\{[^}]*\}/g);
       if (!blocks) return null;
       let out = code;
       for (const block of blocks) {
         const file = block.match(/url\(\.\/files\/([^)]+)\)/)?.[1] ?? '';
-        if (file && !/-latin-wght-normal\.woff2$/.test(file)) {
+        // Keep only latin woff2: drop other subsets and the legacy woff fallback.
+        const keep = /-latin-(wght|400)-(normal|italic)\.woff2$/.test(file);
+        if (!file) continue;
+        if (!keep) {
           out = out.replace(block, '');
+        } else {
+          // Same face also lists a legacy .woff: drop that one url only.
+          const trimmed = block.replace(/,\s*url\([^)]*\.woff\)\s*format\('woff'\)/, '');
+          out = out.replace(block.trim(), trimmed.trim());
         }
       }
       return out;
