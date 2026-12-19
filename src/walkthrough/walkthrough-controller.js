@@ -138,15 +138,12 @@ export function initWalkthrough(root) {
       if (state.playing) {
         playBtn.textContent = '❚❚ Pause';
         playBtn.setAttribute('aria-pressed', 'true');
-        playBtn.setAttribute('aria-label', 'Pause the tour');
       } else if (state.finished) {
         playBtn.textContent = '↺ Watch again';
         playBtn.setAttribute('aria-pressed', 'false');
-        playBtn.setAttribute('aria-label', 'Watch the tour again from the start');
       } else {
         playBtn.textContent = '▶ Play tour';
         playBtn.setAttribute('aria-pressed', 'false');
-        playBtn.setAttribute('aria-label', 'Play the tour automatically');
       }
     }
 

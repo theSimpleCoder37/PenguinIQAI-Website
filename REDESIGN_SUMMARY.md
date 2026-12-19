@@ -170,3 +170,46 @@ the Cloudflare Function were preserved.
   textbook-first positioning, free/BYOK/Android constraints).
 - `impeccable doctor --json` reported no findings; the design
   detector reported no issues on the changed UI files.
+
+## Logo, borders and animation polish — 2026-12-19
+
+### Logo (the square-box problem)
+- The logo-mark artwork has a full-bleed square background with sharp
+  corners and was rendered at 36px with no rounding, so it read as a
+  hard square sticker in the header. It is now presented as a rounded
+  app tile: 24% corner radius, `object-fit: cover`, a 1px hairline
+  border and a whisper shadow. Browser pixel checks confirm the
+  corners now show the paper colour instead of the artwork square.
+- All four brand SVGs carried a ~39.6 KB C2PA provenance metadata
+  block. It was stripped (paths verified unchanged, XML validated):
+  logo-mark 117 KB -> 78 KB, mascot 53 KB -> 14 KB. Visuals are
+  pixel-identical; the metadata lives in version-history of the repo
+  if it is ever needed again, and the app's own About screen keeps
+  its open-source claims visible to students.
+
+### Borders
+- Removed the one-sided ember bar on the privacy note (a full-border +
+  inset-shadow version was also rejected during review): it is now a
+  calm full 1px border with even corners, no shadow.
+- The hero mascot dashed outline ring became a soft solid halo with a
+  faint ice wash, so it no longer reads as a cut-line.
+
+### Animation polish
+- Mascot float amplitude reduced (10px -> 6px) so it feels like a
+  gentle breathe rather than a bobble; brand hover rotation softened
+  (-8deg -> -4deg).
+- Restored the subject-pill hover lift that had been accidentally
+  dropped in an earlier edit.
+- Fixed two accessibility details found by a mid-scroll axe pass:
+  the sticky download bar is now a labelled region landmark, and the
+  tour Play/Pause button's accessible name again matches its visible
+  text.
+
+### Verification
+- Build passes; download-function tests 9/9.
+- axe-core: 0 violations at top and mid-scroll on mobile and desktop
+  (the sticky bar only becomes visible mid-scroll, so both states
+  were checked explicitly).
+- Impeccable detector on changed files: no findings.
+- Logo corner pixels measured before/after in Chromium screenshots;
+  tour Next-step, overflow, and tap-target checks re-run clean.

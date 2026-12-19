@@ -129,6 +129,10 @@
     transform var(--dur-fast) var(--ease-out);
 }
 
+.subject-pills li:hover {
+  transform: translateY(-1px);
+}
+
 .subject-pills li.pill-soon {
   border-style: dashed;
   border-color: var(--ice-deep);

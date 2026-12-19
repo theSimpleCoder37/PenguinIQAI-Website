@@ -97,3 +97,21 @@ No deployment or merge to `main` was performed.
 | Impeccable detector (changed UI files) | No findings (`[]`) |
 
 No deployment or merge to `main` was performed.
+
+## Logo / border / animation QA — 2026-12-19
+
+| Check | Result |
+|---|---|
+| Production build | Pass |
+| Download Function tests | 9/9 pass |
+| Logo tile (radius, border, shadow, object-fit) | Rendered as rounded tile; corners = paper colour |
+| Brand SVG sizes | Stripped of C2PA metadata; paths unchanged, XML valid |
+| Privacy note border | Full 1px border, no side bar, no shadow |
+| Mascot ring | Soft solid halo (aria-hidden decoration) |
+| Tour Next step | Step 1 -> Step 2 on mobile + desktop |
+| Sticky CTA at mid-scroll | Visible, `role="region"` landmark |
+| axe-core (top + mid-scroll, mobile + desktop) | 0 violations |
+| Impeccable detector (changed UI files) | No findings (`[]`) |
+| Console / page errors, overflow, small targets | None |
+
+No deployment or merge to `main` was performed.

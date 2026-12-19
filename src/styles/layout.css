@@ -93,11 +93,19 @@
   width: 2.25rem;
   height: 2.25rem;
   flex: none;
+  /* The source artwork has a full-bleed square background, so it is
+     presented as a deliberate rounded app tile instead of a raw square:
+     clipped corners, a hairline ring, and a whisper of depth. */
+  border-radius: 24%;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-s);
+  background: var(--paper-blue);
+  object-fit: cover;
   transition: transform var(--dur-base) var(--ease-out);
 }
 
 .brand:hover .brand-mark {
-  transform: rotate(-8deg) scale(1.05);
+  transform: rotate(-4deg) scale(1.04);
 }
 
 .brand-name {
@@ -492,10 +500,13 @@
 }
 
 .hero-mascot-ring {
+  /* Quiet offset halo behind the mascot card — a soft ring, not a
+     dashed outline. Pure decoration, aria-hidden in markup. */
   position: absolute;
   inset: -12px;
   border-radius: calc(var(--radius-l) + 12px);
-  border: 2px dashed var(--ice-deep-28);
+  border: 1px solid var(--ice-deep-28);
+  background: rgb(128 211 230 / 0.08);
   pointer-events: none;
 }
 
@@ -505,7 +516,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-6px);
   }
 }
 
@@ -930,11 +941,11 @@
 .privacy-line {
   margin: 0 0 var(--space-4);
   padding: var(--space-3);
-  border-left: 3px solid var(--ember);
+  border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-soft);
   font-size: var(--text-sm);
-  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  border-radius: var(--radius-s);
 }
 
 .subjects-row {
