@@ -55,22 +55,20 @@ export function initWalkthrough(root) {
     fig.dataset.screen = screen.id;
     fig.hidden = si !== 0;
 
-    const picture = document.createElement('picture');
-    const source = document.createElement('source');
-    source.type = 'image/webp';
-    source.srcset = `/assets/screenshots/${screen.file}.webp`;
+    // WebP only: the site targets Android 8.0+ (Chrome 58+), and every
+    // browser in that range supports WebP. Dropping the PNG fallbacks
+    // saved ~2.7MB of dead payload (WEBSITE_AUDIT.md C1).
     const img = document.createElement('img');
-    img.src = `/assets/screenshots/${screen.file}.png`;
+    img.src = `/assets/screenshots/${screen.file}.webp`;
+    img.type = 'image/webp';
     img.alt = screen.alt;
     img.width = 1280;
     img.height = 2048;
     img.decoding = 'async';
     img.loading = si === 0 ? 'eager' : 'lazy';
     if (si === 0) img.setAttribute('fetchpriority', 'high');
-    picture.append(source, img);
-
     const { svg, setActive } = buildOverlay(screen, { reducedMotion });
-    fig.append(picture, svg);
+    fig.append(img, svg);
     stage.appendChild(fig);
     return { fig, img, setActive };
   });
@@ -140,15 +138,12 @@ export function initWalkthrough(root) {
       if (state.playing) {
         playBtn.textContent = '❚❚ Pause';
         playBtn.setAttribute('aria-pressed', 'true');
-        playBtn.setAttribute('aria-label', 'Pause the tour');
       } else if (state.finished) {
         playBtn.textContent = '↺ Watch again';
         playBtn.setAttribute('aria-pressed', 'false');
-        playBtn.setAttribute('aria-label', 'Watch the tour again from the start');
       } else {
         playBtn.textContent = '▶ Play tour';
         playBtn.setAttribute('aria-pressed', 'false');
-        playBtn.setAttribute('aria-label', 'Play the tour automatically');
       }
     }
 
@@ -245,6 +240,26 @@ export function initWalkthrough(root) {
     else if (event.key === 'Home') { event.preventDefault(); stopTour(); goToStep(0); }
     else if (event.key === 'End') { event.preventDefault(); stopTour(); goToStep(TOTAL - 1); }
   });
+
+  // Swipe on the stage (mobile-first: thumb navigation, no buttons needed)
+  let touchStartX = null;
+  let touchStartY = null;
+  stage.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    touchStartX = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      stopTour();
+      if (dx < 0) nextStep(); else prevStep();
+    }
+  }, { passive: true });
 
   render(false);
 
