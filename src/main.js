@@ -8,7 +8,14 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/walkthrough.css';
 
-import { RELEASE_READY, TUTORIAL_URL } from './content/config.js';
+import {
+  RELEASE_READY,
+  TUTORIAL_URL,
+  CURRENT_APP_VERSION,
+  CURRENT_APP_RELEASE_DATE,
+  CURRENT_APP_RELEASE_DATE_ISO,
+  CURRENT_APP_RELEASE_URL,
+} from './content/config.js';
 import { initWalkthrough } from './walkthrough/walkthrough-controller.js';
 
 /* ---------------- Mobile menu ---------------- */
@@ -167,6 +174,40 @@ function initDownloadAndTutorial() {
     });
   });
 
+  // Keep every displayed current-release label in step with config.js.
+  // The same values are hardcoded in index.html so they are correct
+  // before JS runs; this only re-syncs them from the single source.
+  if (CURRENT_APP_VERSION && /^v\d+\.\d+(?:\.\d+)?$/i.test(CURRENT_APP_VERSION.trim())) {
+    document
+      .querySelectorAll('[data-current-version]')
+      .forEach((node) => {
+        node.textContent = CURRENT_APP_VERSION.trim();
+      });
+  }
+  if (CURRENT_APP_RELEASE_DATE) {
+    document
+      .querySelectorAll('[data-current-release-date]')
+      .forEach((node) => {
+        node.textContent = CURRENT_APP_RELEASE_DATE;
+        if (
+          CURRENT_APP_RELEASE_DATE_ISO &&
+          /^\d{4}-\d{2}-\d{2}$/.test(CURRENT_APP_RELEASE_DATE_ISO)
+        ) {
+          node.setAttribute('datetime', CURRENT_APP_RELEASE_DATE_ISO);
+        }
+      });
+  }
+  if (
+    CURRENT_APP_RELEASE_URL &&
+    /^https:\/\/github\.com\/theSimpleCoder37\/PenguinIQAI\/releases\/tag\/[A-Za-z0-9][A-Za-z0-9._-]*$/i.test(
+      CURRENT_APP_RELEASE_URL,
+    )
+  ) {
+    document
+      .querySelectorAll('[data-current-release-link]')
+      .forEach((node) => node.setAttribute('href', CURRENT_APP_RELEASE_URL));
+  }
+
   const params = new URLSearchParams(window.location.search);
   if (params.get('download') === 'unavailable') {
     const err = document.querySelector('[data-download-error]');
@@ -186,7 +227,7 @@ function initDownloadAndTutorial() {
 
 /* ---------------- Scrollspy: highlight the nav link in view ---------------- */
 function initScrollspy() {
-  const ids = ['tour', 'start', 'faq', 'why'];
+  const ids = ['tour', 'whats-new', 'start', 'faq', 'why'];
   const links = [...document.querySelectorAll('.main-nav a, .mobile-menu a, .footer-links a')].filter(
     (a) => ids.some((id) => a.getAttribute('href') === `#${id}`),
   );

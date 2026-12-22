@@ -826,6 +826,112 @@
   }
 }
 
+/* Hero "new update" pill. Mobile-first: on small screens this is a
+   full-width announcement card with the version line on top and the
+   "See what's new" call to action on its own line below, so nothing
+   wraps awkwardly at any width. It only becomes a single-line pill
+   once there is clearly room for it (36rem and up). The two inner
+   spans are real boxes, unlike loose text nodes in a flex container,
+   which is what caused the version to wrap onto its own line. */
+.update-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.125rem;
+  width: 100%;
+  max-width: 26rem;
+  min-height: 44px;
+  margin: 0 0 var(--space-3);
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--white);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.update-pill-text [data-current-version] {
+  white-space: nowrap;
+}
+
+.update-pill-cta {
+  color: var(--ice-deep);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.update-pill-arrow {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.update-pill:hover {
+  border-color: var(--ice-deep);
+  color: var(--ice-deep);
+  transform: translateY(-1px);
+}
+
+.update-pill:hover .update-pill-arrow {
+  transform: translateX(3px);
+}
+
+.update-pill:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Room for one line: become the compact pill, sized to its content. */
+@media (min-width: 36rem) {
+  .update-pill {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    width: auto;
+    max-width: 100%;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+  }
+}
+
+/* ============================================================
+   WHAT'S NEW: current-release changelog (config.js is the source)
+   ============================================================ */
+.whats-new-section {
+  background: var(--paper-blue);
+  border-block: 1px solid var(--line);
+}
+
+.changelog-note {
+  margin-top: var(--space-4);
+  margin-bottom: 0;
+}
+
+.changelog-cta {
+  justify-content: flex-start;
+}
+
+@media (max-width: 47.999rem) {
+  .changelog-cta .btn {
+    width: 100%;
+  }
+}
+
+/* Five nav links (tour added What's new): tighten before roomy spacing */
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  .main-nav ul {
+    gap: var(--space-3);
+  }
+}
+
 /* ============================================================
    TOUR: full-bleed dark "cinema" section around the tablet
    ============================================================ */
