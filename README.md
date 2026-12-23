@@ -3,24 +3,22 @@
 The official website for **PenguinIQ AI**: *Your textbook. Your AI study companion.*
 
 A mobile-first, single-page site for Maharashtra HSC Class 11 Science students,
-built around “The Annotated Study Notebook” — warm paper, deep ink, ice-blue
-highlights, restrained handwritten margin notes and the original PenguinIQ AI
-penguin artwork. Its centrepiece is a self-contained app tour: one tablet
-frame holding a real app screenshot with hand-drawn SVG annotations
-(“Guided Margin Notes”) and its explanation docked inside the same frame —
-no separate card, no scrolling between preview and explanation.
+built on a "marked textbook" system: warm paper, pine ink, one teal study
+accent, a correction red used only for source marks, Instrument Serif display
+type against Manrope body text, and a monospace face reserved for indexes,
+counts and labels. Every section is a spread — a ruled heading with a chapter
+index, then the content — not a stack of cards.
 
-All copy is simple English first, with light Hinglish only where it sounds
-natural for students (feature names stay English). Short sentences, no em
-dashes in user-facing text, no language toggle.
+The centrepiece is a self-contained app tour: one plate holding a real app
+screenshot at its exact 1280 × 2048 ratio with hand-drawn SVG annotations
+("Guided Margin Notes") and its notes column beside it, with a single linear
+path through all 19 steps.
 
-Stack: **Vite + vanilla JavaScript + modern CSS**. No React, no UI library, no
-tracking scripts. One Cloudflare Pages Function (`/download`) resolves the
-latest stable APK from GitHub Releases on every click. The current app
-release shown on the page is **v1.1.0** (22 December 2026); see
-`CURRENT_APP_*` in `src/content/config.js` for the single source of truth
-for the displayed version, date and changelog, and update it by hand when
-a new app release ships.
+Stack: **Vite + vanilla JavaScript + modern CSS**. No React, no UI library,
+no tracking scripts. One Cloudflare Pages Function (`/download`) resolves the
+latest stable APK from GitHub Releases on every click. The release shown on
+the page is **v1.1.0** (22 December 2026); see `CURRENT_APP_*` in
+`src/content/config.js` for the single source of truth.
 
 ## Quick start
 
@@ -31,8 +29,64 @@ npm run build      # production build into dist/
 npm run preview    # serve the production build locally
 ```
 
-Requires Node 18+ (developed on Node 24). The site runs fully locally — no
-GitHub or Cloudflare account is needed to develop or test it.
+Requires Node 18+. The site runs fully locally — no GitHub or Cloudflare
+account is needed to develop or test it.
+
+## Design system
+
+| Area | Where | Notes |
+| --- | --- | --- |
+| Tokens | `src/styles/tokens.css` | Every colour, type step, spacing step, radius, shadow and motion value. Nothing outside this file hard-codes a colour. |
+| Base | `src/styles/base.css` | Reset, type scale, focus rings, reveal primitives, reduced-motion handling. |
+| Components | `src/styles/components.css` | Squared buttons, text links, chapter headers (`.section-head-top`), plates, margin notes, source chips. |
+| Layout | `src/styles/layout.css` | Header, hero, tools, why, release, setup, FAQ, download, footer. |
+| Tour | `src/styles/walkthrough.css` | Plate, tabs, annotation layer, notes column and controls. |
+
+Design rules worth keeping: geometry is square (3–8px radii, no pills); the
+only deep shadow belongs to the hero app plate; teal is the interactive and
+annotation colour, correction red is reserved for source marks; depth comes
+from hairlines and ruled rows, never cards inside cards; no gradient or glow
+backgrounds; three type families with strict jobs (serif display, Manrope
+body, monospace labels), never used decoratively.
+
+## Navigation and interaction
+
+- **Header**: sticky, transparent over paper, gains a hairline once scrolled.
+  Desktop shows five inline links plus one Download button. On mobile only the
+  brand and a round menu button remain.
+- **Menu sheet** (`data-mobile-menu`): a full-screen sheet moved to the end of
+  `<body>` (not inside the header, because the header's `backdrop-filter`
+  would become the containing block for `position: fixed`). It always shows a
+  visible **Close** button, closes on Escape, on any in-sheet navigation, and
+  traps focus. There is no ambiguous "hamburger again" exit.
+- **No bottom download dock.** It was removed: it covered content, sat above
+  the fold without an obvious dismiss, and duplicated the header CTA.
+- **Tour keyboard**: arrow keys work while the tour is on screen even if focus
+  sits on `<body>`; Home/End jump to the first/last step.
+- **Scroll stability**: the tour only scrolls its own tab rail. It never calls
+  `scrollIntoView`, which previously scrolled the whole page and produced the
+  "site jumps to the top" bug.
+
+## Project structure
+
+```text
+PenguinIQAI-Website/
+├── index.html                  # all sections and copy (source of truth)
+├── public/
+│   ├── _routes.json            # Cloudflare: only /download hits the Function
+│   ├── favicon.svg / og-image.png / robots.txt / sitemap.xml
+│   └── assets/
+│       ├── brand/              # logo mark + mascot SVGs
+│       ├── screenshots/        # 01–06 real app screenshots (.webp)
+│       └── fonts/              # OFL licence texts
+├── src/
+│   ├── main.js                 # menu, header, reveal, download + version sync
+│   ├── content/config.js       # tutorial URL, release flag, version constants
+│   ├── walkthrough/            # tour data, annotation renderer, controller
+│   └── styles/                 # tokens, base, components, layout, walkthrough
+├── functions/download.js       # Cloudflare Pages Function (/download)
+└── functions/download.test.mjs # mocked-response tests
+```
 
 ## Configuration (edit these two values later)
 

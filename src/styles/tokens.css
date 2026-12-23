@@ -1,109 +1,88 @@
-/* Design tokens: "The Annotated Study Notebook"
-   Editorial paper + ink, one ice accent, one ember annotation accent.
-
-   Single source of truth for every colour, radius, shadow, type step,
-   spacing step and motion value used on the site. Nothing outside this
-   file should hard-code a colour or radius. */
+/* ============================================================
+   PenguinIQ AI — design tokens
+   System: the marked textbook. Warm paper, pine ink, one teal
+   pencil, and a correction red used only for source marks.
+   Geometry is square (3–6px), depth comes from hairlines, and
+   the only shadow in the system belongs to the app plate.
+   ============================================================ */
 :root {
   color-scheme: light;
 
-  /* ---------- Colour: brand ---------- */
-  --ink: #0a0c0f;              /* deepest ink; headings, primary buttons */
-  --slate: #131b22;            /* tablet-frame bezel */
-  --panel: #111a22;            /* dark editorial panel surface */
-  --panel-soft: #1b2731;       /* raised surface inside a dark panel */
-  --paper: #f7f4ec;            /* page background; button text on ink */
-  --paper-blue: #f1f6fa;       /* cool section wash */
-  --belly: #f4f8fb;            /* penguin belly highlight */
-  --ice: #80d3e6;              /* penguin cyan; selection */
-  --ice-deep: #0e6b7d;         /* accessible ice for text/links on paper */
-  --penguin-navy: #152233;
-  --penguin-cyan: #4abdc7;
-  --penguin-orange: #eb9033;
-  --ember: #b04014;            /* annotation accent; white text passes 4.5:1 */
-  --ember-hover: #a8431a;      /* darker ember for hover states */
-  --ember-bright: #f08a52;     /* ember on dark surfaces */
-  --rust: #b3261e;             /* error text */
+  /* ---------- Colour ---------- */
+  --paper: #f5f2ea;
+  --paper-2: #eeeadf;
+  --surface: #fffdf8;
+  --ink: #12171a;
+  --ink-2: #26333a;
+  --body: #3f4a4f;
+  --muted: #686f72;
+  --line: #ded8c9;
+  --line-strong: #c2baa8;
 
-  /* ---------- Colour: surfaces & text ---------- */
-  --white: #ffffff;            /* card + chip surfaces */
-  --surface: #fdfcf9;          /* faintly warm surface, used sparingly */
-  --stage-bg: #eef3f6;         /* tour screenshot stage */
-  --muted: #55636e;
-  --ink-soft: #46525c;         /* body copy on paper */
-  --ink-hover: #24303c;        /* hover for ink surfaces (primary buttons) */
-  --paper-soft: rgb(247 244 236 / 0.72); /* muted text on dark panels */
-  --line-dark: rgb(247 244 236 / 0.16);  /* hairline on dark panels */
+  --accent: #0b5c60;
+  --accent-strong: #08464a;
+  --accent-soft: #e2ecea;
+  --accent-on-dark: #8fd6d2;
 
-  /* ---------- Colour: lines ---------- */
-  --line: #d8e0e5;
-  --line-strong: #b9c6cf;
-  --pin-grey: #7d94a6;         /* inactive annotation pins */
-  --deco-grey: #8098a8;        /* always-on emphasis strokes */
-  --focus: #0e6b7d;
+  --mark: #a8402c;
+  --mark-soft: #f2e2db;
 
-  /* ---------- Colour: alpha overlays ---------- */
-  --header-bg: rgb(247 244 236 / 0.88);
-  --tab-bg: rgb(255 255 255 / 0.6);
-  --tap-highlight: rgb(128 211 230 / 0.35);
-  --rule-soft: rgb(10 12 15 / 0.08);
-  --grid-line: rgb(10 12 15 / 0.045);
+  --night: #0e1618;
+  --night-2: #162124;
+  --night-text: #f1ece1;
+  --night-soft: rgb(241 236 225 / 0.74);
+  --night-muted: rgb(241 236 225 / 0.54);
+  --night-line: rgb(241 236 225 / 0.16);
+
+  --danger: #9c2f1a;
+  --danger-soft: #fbebe5;
+
+  --focus: #0b5c60;
+  --focus-on-dark: #9be4e0;
+  --selection: #cfe4e1;
 
   /* ---------- Type ---------- */
   --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-hand: 'Caveat Variable', 'Segoe Script', cursive;
+  --font-data: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* Type scale: fluid where it matters, one documented step per size */
-  --text-xs: 0.875rem;
-  --text-sm: 0.9375rem;
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
   --text-base: 1rem;
   --text-md: 1.0625rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.375rem;
-  --text-hand-lg: 1.5rem;
-  --text-h2: clamp(2rem, 5.2vw, 3rem);
-  --text-h1: clamp(2.375rem, 6.5vw + 0.5rem, 4.5rem);
-  --text-lead: clamp(1.0625rem, 2.4vw, 1.25rem);
+  --text-lg: 1.15rem;
+  --text-xl: 1.3rem;
+  --text-h3: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  --text-h2: clamp(1.9rem, 1.35rem + 2.4vw, 2.9rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 4.6vw, 4.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.18rem);
+  --text-eyebrow: 0.72rem;
 
   /* ---------- Spacing ---------- */
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2.5rem;
-  --space-5: 4rem;
-  --space-6: 6rem;
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s5: 3rem;
+  --s6: 4.5rem;
+  --s7: 6.5rem;
+  --section-y: clamp(3.75rem, 2.4rem + 5vw, 6.5rem);
+  --gutter: clamp(1.15rem, 4.6vw, 2.75rem);
+  --wrap: 76rem;
+  --measure: 62ch;
+  --header-h: 4rem;
 
   /* ---------- Shape ---------- */
-  --radius-s: 10px;
-  --radius-m: 18px;
-  --radius-l: 28px;
-  --radius-full: 999px;
-  --header-h: 4.5rem;
+  --r-xs: 3px;
+  --r-s: 5px;
+  --r-m: 8px;
+  --r-l: 14px;
 
-  /* ---------- Layout ---------- */
-  --wrap-max: 76rem;
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
-
-  /* ---------- Elevation ---------- */
-  --shadow-s: 0 1px 2px rgb(10 12 15 / 0.06);
-  --shadow-m: 0 4px 16px rgb(10 12 15 / 0.08);
-  --shadow-frame: 0 24px 60px -24px rgb(10 12 15 / 0.35), 0 4px 16px rgb(10 12 15 / 0.08);
-  --shadow-device: 0 1px 2px rgb(10 12 15 / 0.25), 0 18px 40px -18px rgb(10 12 15 / 0.45);
-  --shadow-btn: 0 12px 28px -12px rgb(10 12 15 / 0.55);
-  --ember-glow: rgb(176 64 20 / 0.12);
-  --stage-ring: rgb(247 244 236 / 0.1);
-  --shadow-header: 0 10px 32px -20px rgb(10 12 15 / 0.4);
-  --ice-deep-28: rgb(14 107 125 / 0.28);
-  --radius-tablet: 26px;
-  --radius-tablet-lg: 32px;
-  --sticky-cta-h: 4.5rem;
+  /* ---------- Depth ---------- */
+  --shadow-plate: 0 1px 0 rgb(18 23 26 / 0.04), 0 26px 50px -32px rgb(18 23 26 / 0.45);
 
   /* ---------- Motion ---------- */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
-  --dur-fast: 160ms;
-  --dur-base: 260ms;
-  --dur-slow: 560ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 160ms;
+  --dur-slow: 460ms;
 }

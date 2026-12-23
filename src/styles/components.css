@@ -1,283 +1,300 @@
-/* Buttons, chips, FAQ, small components */
+/* ============================================================
+   Shared components: measure, buttons, editorial headers,
+   figures, margin notes, source marks.
+   ============================================================ */
 
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+/* ---------- Buttons: squared, ink-first, arrow that moves ---------- */
 .btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-full);
+  gap: 0.65rem;
+  min-height: 50px;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-xs);
   font-weight: 700;
   font-size: var(--text-base);
+  letter-spacing: -0.01em;
   text-decoration: none;
-  border: 2px solid transparent;
-  cursor: pointer;
+  white-space: nowrap;
   transition:
-    transform var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.btn-primary {
+.btn-ink {
   background: var(--ink);
   color: var(--paper);
 }
 
-.btn-primary:hover {
-  background: var(--ink-hover);
-  box-shadow: var(--shadow-btn);
+.btn-ink:hover {
+  background: var(--accent-strong);
+  color: var(--paper);
 }
 
-.btn-ghost {
-  background: transparent;
+.btn-light {
+  background: var(--night-text);
+  color: var(--night);
+}
+
+.btn-light:hover {
+  background: var(--accent-on-dark);
+  color: var(--night);
+}
+
+.btn-line {
+  border-color: var(--line-strong);
   color: var(--ink);
-  border-color: var(--ink);
 }
 
-.btn-ghost:hover {
-  background: var(--paper-blue);
+.btn-line:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-outline-light {
+  border-color: var(--night-line);
+  color: var(--night-text);
+}
+
+.btn-outline-light:hover {
+  background: rgb(241 236 225 / 0.07);
+  border-color: rgb(241 236 225 / 0.34);
+  color: var(--night-text);
 }
 
 .btn-sm {
   min-height: 44px;
-  padding: 0.5625rem 1.125rem;
+  padding: 0.5rem 0.85rem;
   font-size: var(--text-sm);
 }
 
-.btn[disabled] {
-  opacity: 0.55;
-  pointer-events: none;
+.btn-lg {
+  min-height: 54px;
+  padding: 0.9rem 1.5rem;
 }
 
-.btn:focus-visible {
-  transform: translateY(-1px);
-}
-
-/* The little arrow that slides on hover */
-.btn .btn-arrow {
-  display: inline-block;
-  transition: transform var(--dur-base) var(--ease-out);
+.btn-arrow {
+  transition: transform var(--dur) var(--ease);
 }
 
 .btn:hover .btn-arrow {
   transform: translateX(3px);
 }
 
-/* Section head: centered lead-in above the tour */
-.section-head {
-  text-align: center;
-  margin-bottom: var(--space-5);
+.btn[disabled] {
+  opacity: 0.45;
+  pointer-events: none;
 }
 
-.section-head .eyebrow {
-  justify-content: center;
-}
-
-.section-head p {
-  margin-inline: auto;
-  color: var(--ink-soft);
-  max-width: 52ch;
-}
-
-/* Hero quick-fact chips (secondary pages / future use) */
-.hero-chips {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.hero-chips li {
-  padding: 0.4375rem 0.875rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-full);
-  background: var(--white);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-/* Subject pills */
-.subject-pills {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.subject-pills li {
-  padding: 0.5rem 0.9375rem;
-  border-radius: var(--radius-full);
-  border: 1.5px solid var(--ink);
+/* ---------- Text links ---------- */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
   font-weight: 700;
-  font-size: var(--text-sm);
-  background: var(--white);
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+  font-size: var(--text-base);
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
-.subject-pills li:hover {
-  transform: translateY(-1px);
+.link-arrow span {
+  transition: transform var(--dur) var(--ease);
 }
 
-.subject-pills li.pill-soon {
-  border-style: dashed;
-  border-color: var(--ice-deep);
-  color: var(--ice-deep);
-  background: transparent;
-  font-weight: 600;
+.link-arrow:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
-/* YouTube tutorial button row inside setup step 2 */
-.step .tutorial-row {
-  margin-top: var(--space-2);
+.link-arrow:hover span {
+  transform: translateX(3px);
 }
 
-/* ---------- FAQ: quiet rows, generous targets ---------- */
-.faq-list {
+.link-arrow-light {
+  color: var(--night-text);
+  border-color: var(--night-line);
+}
+
+.link-arrow-light:hover {
+  color: var(--accent-on-dark);
+  border-color: var(--accent-on-dark);
+}
+
+/* ---------- Editorial headers ----------
+   A section is introduced like a chapter: a mono index, a name,
+   a serif statement, and one supporting line. */
+.section {
+  padding-block: var(--section-y);
+}
+
+.section-head {
   display: grid;
+  gap: var(--s2);
+  margin-bottom: var(--s5);
 }
 
-.faq-item {
-  border-top: 1px solid var(--line);
+.section-head h2 {
+  font-size: var(--text-h2);
+  margin: 0;
+  max-width: 22ch;
 }
 
-.faq-item:last-child {
+.section-head .section-sub {
+  color: var(--body);
+  font-size: var(--text-lead);
+  margin: 0;
+  max-width: 46ch;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kicker::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  background: currentColor;
+  flex: none;
+}
+
+.on-night .kicker {
+  color: var(--accent-on-dark);
+}
+
+.section-index {
+  font-family: var(--font-data);
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.section-head-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--line);
 }
 
-.faq-item summary {
-  list-style: none;
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: 1rem 0.25rem;
-  font-weight: 700;
-  font-size: var(--text-md);
-  cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out);
+.head-aside {
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  white-space: nowrap;
 }
 
-.faq-item summary:hover {
-  color: var(--ice-deep);
-}
-
-/* Progressive enhancement: smooth height when the browser can animate
-   details-content (Chromium). Other browsers keep the instant toggle. */
-.faq-item {
-  interpolate-size: allow-keywords;
-}
-
-.faq-item::details-content {
-  height: 0;
-  overflow: hidden;
-  transition: height var(--dur-base) var(--ease-out);
-}
-
-.faq-item[open]::details-content {
-  height: auto;
-}
-
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-item summary::after {
-  content: '+';
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1.5px solid var(--line-strong);
-  font-size: var(--text-xl);
-  font-weight: 500;
-  line-height: 1;
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    background-color var(--dur-base) var(--ease-out),
-    color var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out);
-}
-
-.faq-item summary:hover::after {
-  border-color: var(--ice-deep);
-}
-
-.faq-item[open] summary::after {
-  transform: rotate(45deg);
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-
-.faq-item p {
-  padding: 0 0.25rem 1.25rem;
-  color: var(--ink-soft);
+/* ---------- Figures: the app shown as a plate ---------- */
+.plate {
   margin: 0;
-  max-width: 64ch;
-  animation: faq-in var(--dur-base) var(--ease-out);
+  padding: 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--surface);
 }
 
-@keyframes faq-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.plate img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-xs);
+  background: var(--paper);
 }
 
-@media (min-width: 48rem) {
-  .faq-item summary {
-    padding-block: 1.125rem;
-  }
-}
-
-/* Download error + CTA row */
-.dl-error {
-  padding: var(--space-3);
-  border: 1.5px solid var(--rust);
-  border-radius: var(--radius-m);
-  background: var(--white);
-  color: var(--rust);
-  font-weight: 600;
-}
-
-.cta-row {
+.plate figcaption {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  justify-content: center;
-  margin-top: var(--space-3);
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.65rem 0.25rem 0.15rem;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--muted);
 }
 
-/* Mobile: full-width primary CTAs are easier to hit */
-@media (max-width: 47.999rem) {
-  .btn-block-mobile {
-    width: 100%;
-  }
+.plate figcaption strong {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+}
 
-  .hero-ctas {
-    flex-direction: column;
-    align-items: stretch;
-  }
+/* Source mark: the one place red is allowed near content */
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-data);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--mark);
+  white-space: nowrap;
+}
+
+.source-chip::before {
+  content: '';
+  width: 0.75rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- Margin note: a ruled aside, never a card ---------- */
+.margin-note {
+  padding-left: var(--s2);
+  border-left: 2px solid var(--accent);
+}
+
+.margin-note h3 {
+  font-family: var(--font-data);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.45rem;
+}
+
+.margin-note p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--body);
+}
+
+.on-night {
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.on-night p {
+  color: var(--night-soft);
+}
+
+.on-night .margin-note {
+  border-left-color: var(--accent-on-dark);
+}
+
+.on-night .margin-note h3 {
+  color: var(--accent-on-dark);
 }

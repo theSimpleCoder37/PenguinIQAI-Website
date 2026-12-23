@@ -6,9 +6,9 @@
     <title>PenguinIQ AI: Your textbook. Your AI study companion.</title>
     <meta
       name="description"
-      content="PenguinIQ AI v1.1.0 is a free Android app for Maharashtra HSC Class 11 Science students. Get textbook based answers with sources, simple explanations and chapter wise practice papers. New in v1.1.0: a fresher look and smarter answers."
+      content="PenguinIQ AI v1.1.0 is a free Android app for Maharashtra HSC Class 11 Science students. Textbook based answers with chapter and page sources, simple explanations and chapter wise practice papers."
     />
-    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="theme-color" content="#f5f2ea" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" type="image/svg+xml" href="/assets/brand/penguiniq-ai-mascot.svg" />
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="PenguinIQ AI: Your textbook. Your AI study companion." />
     <meta
       property="og:description"
-      content="Class 11 Science answers from your own textbook, with chapter and page sources you can check yourself. Plus simple explanations and practice papers. New in v1.1.0: fresh look, clearer limits and smarter answers."
+      content="Class 11 Science answers from your own textbook, with chapter and page sources you can check yourself. Plus simple explanations and practice papers."
     />
     <meta property="og:image" content="/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,477 +30,483 @@
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- ======================= Header ======================= -->
-    <header class="site-header">
-      <div class="wrap header-inner">
+    <!-- ================= Header ================= -->
+    <header class="site-header" data-header>
+      <div class="wrap header-bar">
         <a class="brand" href="#top" aria-label="PenguinIQ AI, back to top">
           <img class="brand-mark" src="/assets/brand/penguiniq-ai-logo-mark.svg" alt="" width="1708" height="1708" />
           <span class="brand-name" translate="no">PenguinIQ AI</span>
         </a>
 
-        <nav class="main-nav" data-main-nav aria-label="Primary">
+        <nav class="desktop-nav" aria-label="Primary">
           <ul>
+            <li><a href="#why">Why it works</a></li>
             <li><a href="#tour">App tour</a></li>
             <li><a href="#whats-new">What's new</a></li>
             <li><a href="#start">How to start</a></li>
             <li><a href="#faq">FAQ</a></li>
-            <li><a href="#why">How it works</a></li>
           </ul>
         </nav>
 
-        <div class="header-actions">
-          <a class="btn btn-primary btn-sm header-cta" href="/download" data-download-link>Download</a>
-          <button type="button" class="menu-btn" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-            <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <div class="header-end">
+          <a class="btn btn-ink btn-sm header-cta" href="/download" data-download-link>Download <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <button type="button" class="menu-toggle" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+            <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
           </button>
         </div>
-      </div>
-
-      <div class="mobile-menu wrap" id="mobile-menu" data-mobile-menu hidden>
-        <nav aria-label="Mobile">
-          <ul>
-            <li><a href="#tour">App tour</a></li>
-            <li><a href="#whats-new">What's new</a></li>
-            <li><a href="#start">How to start</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#why">How it works</a></li>
-            <li><a class="btn btn-primary" href="/download" data-download-link>Download PenguinIQ AI <span class="btn-arrow" aria-hidden="true">→</span></a></li>
-          </ul>
-        </nav>
       </div>
     </header>
 
     <main id="main">
-      <!-- ======================= Hero ======================= -->
+      <!-- ================= Hero ================= -->
       <section class="hero" id="top">
         <div class="wrap hero-grid">
-          <div class="hero-copy" data-reveal>
-            <p class="hero-eyebrow">Maharashtra HSC · Class 11 Science</p>
-            <a class="update-pill" href="#whats-new">
-              <span class="update-pill-text">PenguinIQ AI <span data-current-version>v1.1.0</span> is live</span>
-              <span class="update-pill-cta">See what's new <span class="update-pill-arrow" aria-hidden="true">→</span></span>
-            </a>
+          <div class="hero-copy">
+            <p class="kicker">Maharashtra HSC · Class 11 Science</p>
             <h1>
-              <span class="hero-line">Study from your</span>
-              <span class="hero-line"><span class="hl-underline">textbook.<svg class="title-stroke" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9 C 60 3, 150 12, 216 6" /></svg></span></span>
-              <span class="hero-line">Be ready for</span>
-              <span class="hero-line"><em>the exam.</em></span>
+              <span class="line">Your textbook.</span>
+              <span class="line"><em>Your AI study companion.</em></span>
             </h1>
-            <p class="hero-body">
-              PenguinIQ AI gives answers from your Class 11 Science textbook,
-              with the chapter and page number so you can check the book
-              yourself. Learner Buddy explains what is not clear, and
-              Exercise Maker turns any chapter into a practice paper.
+            <p class="hero-lead">
+              Answers written from your own Class 11 textbook, with the chapter
+              and page number so you can check the book yourself.
             </p>
-            <div class="hero-ctas">
-              <a class="btn btn-primary btn-block-mobile" href="/download" data-download-link>Download PenguinIQ AI <span class="btn-arrow" aria-hidden="true">→</span></a>
-              <a class="btn btn-ghost btn-block-mobile" href="#tour">See the app tour</a>
+            <div class="hero-actions">
+              <a class="btn btn-ink btn-lg" href="/download" data-download-link>
+                Download for Android
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="link-arrow" href="#tour">Take the app tour <span aria-hidden="true">→</span></a>
             </div>
-            <ul class="hero-stats" aria-label="Quick facts">
-              <li><strong>Free</strong><span>Android app</span></li>
-              <li><strong data-current-version>v1.1.0</strong><span>Latest version</span></li>
-              <li><strong>8.0+</strong><span>Android version</span></li>
-              <li><strong>5</strong><span>Class 11 subjects</span></li>
-            </ul>
           </div>
 
-          <div class="hero-visual" data-reveal>
-            <div class="hero-mascot-card">
-              <span class="hero-mascot-ring" aria-hidden="true"></span>
-              <img
-                class="hero-mascot"
-                src="/assets/brand/penguiniq-ai-mascot.svg"
-                alt="PenguinIQ AI mascot, a friendly penguin in navy blue with an orange beak"
-                width="1024"
-                height="1024"
-                fetchpriority="high"
-              />
+          <figure class="hero-figure">
+            <div class="plate hero-plate">
+              <div class="hero-shot">
+                <img
+                  src="/assets/screenshots/02-answer.webp"
+                  alt="PenguinIQ AI Answer Maker showing a projectile motion answer with a labelled diagram and sources S1 to S6."
+                  width="1280"
+                  height="2048"
+                  fetchpriority="high"
+                />
+                <svg class="hero-ann" viewBox="0 0 1280 2048" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+                  <path d="M 131 1512 Q 303 1531 475 1502" />
+                </svg>
+              </div>
             </div>
-            <span class="hero-tag" aria-hidden="true">Built around your book</span>
-            <p class="margin-note hero-margin-note" aria-hidden="true">Made by a student, for students</p>
-          </div>
+            <figcaption>
+              <span class="plate-tag">Answer Maker</span>
+              <span class="source-chip">S1 · Ch. 3 · Pg. 42</span>
+              <span class="plate-note">Every answer ends with its sources. Open the page and check it.</span>
+            </figcaption>
+          </figure>
+
+          <dl class="hero-facts" aria-label="Quick facts">
+            <div><dt>Price</dt><dd>Free</dd></div>
+            <div><dt>Subjects</dt><dd>5</dd></div>
+            <div><dt>Android</dt><dd>8.0+</dd></div>
+            <div><dt>Version</dt><dd><span data-current-version>v1.1.0</span></dd></div>
+          </dl>
         </div>
       </section>
 
-      <!-- ======================= What you get ======================= -->
-      <section class="section what-gets" aria-labelledby="what-gets-heading">
+      <!-- ================= What you get ================= -->
+      <section class="section tools" aria-labelledby="tools-heading">
         <div class="wrap">
-          <div class="contents-head">
-            <p class="eyebrow"><span class="rule" aria-hidden="true"></span>What you get</p>
-            <p class="margin-note" aria-hidden="true">three tools, one app</p>
+          <div class="section-head" data-reveal>
+            <div class="section-head-top">
+              <p class="kicker">What you get</p>
+              <span class="section-index">01 / 07</span>
+            </div>
+            <h2 id="tools-heading">Three tools. <em>One app.</em></h2>
+            <p class="section-sub">Pick the job. The app does the rest, from your own book.</p>
           </div>
-          <h2 class="sr-only" id="what-gets-heading">What you get in the app</h2>
-          <ul class="benefits-list">
-            <li class="benefit">
-              <span class="benefit-mark" aria-hidden="true">1</span>
-              <div>
-                <h3>Answers from your book</h3>
-                <p>Each answer shows its chapter and page number: open the book and verify it yourself.</p>
-              </div>
+
+          <ul class="tool-grid" data-reveal>
+            <li class="tool">
+              <span class="tool-num">01</span>
+              <h3>Answer Maker</h3>
+              <p>Ask a question and get an exam-ready answer with the chapter and page, so you can verify it in the book.</p>
+              <p class="tool-spec">Chapter + page source · Labelled diagrams · Simple English</p>
             </li>
-            <li class="benefit">
-              <span class="benefit-mark" aria-hidden="true">2</span>
-              <div>
-                <h3>Simple explanations</h3>
-                <p>Learner Buddy breaks down hard concepts, step by step, in English or Hinglish.</p>
-              </div>
+            <li class="tool">
+              <span class="tool-num">02</span>
+              <h3>Learner Buddy</h3>
+              <p>A hard concept broken into small steps, in the language mix you already think in.</p>
+              <p class="tool-spec">Step by step · Hinglish mode · Ask any time</p>
             </li>
-            <li class="benefit">
-              <span class="benefit-mark" aria-hidden="true">3</span>
-              <div>
-                <h3>Practice papers per chapter</h3>
-                <p>Exercise Maker turns any chapter into an exam-style paper you can practise on.</p>
-              </div>
+            <li class="tool">
+              <span class="tool-num">03</span>
+              <h3>Exercise Maker</h3>
+              <p>Any chapter becomes an exam-style paper with marks and time, like the real one.</p>
+              <p class="tool-spec">Chapter wise · 70 marks / 90 minutes · New paper in one tap</p>
             </li>
           </ul>
         </div>
       </section>
 
-      <!-- ======================= Problem, then solution ======================= -->
-      <section class="section" id="why">
-        <div class="wrap" data-reveal>
-          <div class="why-grid">
-            <div class="why-lead">
-              <p class="eyebrow"><span class="rule" aria-hidden="true"></span>Why PenguinIQ</p>
-              <h2>Good AI is not enough for studying.</h2>
-              <p class="section-intro">
-                A chatbot can answer fast. But at exam time, three problems show up again and again.
-              </p>
+      <!-- ================= Why ================= -->
+      <section class="section why" id="why">
+        <div class="wrap">
+          <div class="why-head" data-reveal>
+            <div>
+              <div class="section-head-top">
+                <p class="kicker">Why PenguinIQ</p>
+                <span class="section-index">02 / 07</span>
+              </div>
+              <h2>Fast answers are not enough.</h2>
+            </div>
+            <p>At exam time, a quick reply does not help if you cannot trust it or practise from it. These three gaps show up again and again.</p>
+          </div>
+
+          <div class="why-body" data-reveal>
+            <div class="gap-row">
+              <div class="gap">
+                <span class="gap-label">The problem</span>
+                <h3>Answers outside your syllabus</h3>
+                <p>AI often explains things that are not in your book at all.</p>
+              </div>
+              <div class="fix">
+                <span class="fix-label">What PenguinIQ does</span>
+                <h3>Finds the chapter first</h3>
+                <p>It locates the right part of your book before it writes a single line of the answer.</p>
+              </div>
             </div>
 
-            <ol class="point-list">
-              <li>
-                <h3>Answers outside your syllabus</h3>
-                <p>AI often explains things that are not in your syllabus at all. You waste time guessing what will actually come in the exam.</p>
-              </li>
-              <li>
+            <div class="gap-row">
+              <div class="gap">
+                <span class="gap-label">The problem</span>
                 <h3>No source you can check</h3>
-                <p>You cannot tell where an answer came from, or which page to open in the book. Checking it yourself becomes hard.</p>
-              </li>
-              <li>
-                <h3>No real practice</h3>
-                <p>Reading one answer is not revision. Without exam style practice, the chapter never really settles.</p>
-              </li>
-            </ol>
+                <p>You cannot tell which page to open, so verifying takes ages.</p>
+              </div>
+              <div class="fix">
+                <span class="fix-label">What PenguinIQ does</span>
+                <h3>Shows the page every time</h3>
+                <p>Every answer carries a source. Tap it, open the page, check it yourself.</p>
+              </div>
+            </div>
 
-            <div class="why-solution">
-              <h3 class="solution-title">PenguinIQ AI was built for these gaps.</h3>
-              <ul class="check-list">
-                <li>
-                  <strong>Textbook first, answer second.</strong>
-                  <span>The app finds the right part of your book first, then writes the answer from it.</span>
-                </li>
-                <li>
-                  <strong>A source with every answer.</strong>
-                  <span>Each answer shows its chapter and page. Tap it and verify in the book.</span>
-                </li>
-                <li>
-                  <strong>Three tools for three jobs.</strong>
-                  <span>Answer Maker writes exam ready answers. Learner Buddy explains concepts simply. Exercise Maker makes practice papers.</span>
-                </li>
-              </ul>
+            <div class="gap-row">
+              <div class="gap">
+                <span class="gap-label">The problem</span>
+                <h3>No real practice</h3>
+                <p>Reading one answer is not revision. A chapter needs practice.</p>
+              </div>
+              <div class="fix">
+                <span class="fix-label">What PenguinIQ does</span>
+                <h3>Makes the paper from the chapter</h3>
+                <p>Practice papers come from the same chapter, in the same exam format.</p>
+              </div>
             </div>
           </div>
+
+          <p class="why-foot" data-reveal><a class="link-arrow" href="#tour">See it in the app tour <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
-      <!-- ======================= App tour (self-contained tablet) ======================= -->
+      <!-- ================= App tour ================= -->
       <section class="section tour-section" id="tour">
         <div class="wrap">
-          <div class="narrow section-head" data-reveal>
-            <p class="eyebrow"><span class="rule" aria-hidden="true"></span>App tour</p>
-            <h2>See the app from inside.</h2>
-            <p>Real screens, explained in short lines. Tap Play and the tour runs by itself, or use Next step to go at your own pace. These tour screens show the core app flows. Version <span data-current-version>v1.1.0</span> refreshes the look in light and dark themes, so colours may look fresher than in these screenshots.</p>
+          <div class="section-head" data-reveal>
+            <div class="section-head-top">
+              <p class="kicker">App tour</p>
+              <span class="section-index">03 / 07</span>
+            </div>
+            <h2>See the app <em>from inside.</em></h2>
+            <p class="section-sub">Real screens with short notes. Step through at your pace, or press Play and watch.</p>
           </div>
 
-          <div class="wt" data-walkthrough data-reveal>
-            <div class="wt-tabs" data-wt-tabs role="group" aria-label="Choose a screen"></div>
-
-            <div class="wt-tablet">
-              <div class="wt-stage" data-wt-stage></div>
-
-              <aside class="wt-caption" data-wt-caption aria-label="Tour notes">
-                <p class="wt-caption-kicker" data-wt-kicker></p>
-                <h3 class="wt-caption-title" data-wt-title></h3>
-                <p class="wt-caption-body" data-wt-body></p>
-
-                <div class="wt-progress" aria-hidden="true">
-                  <span class="wt-progress-bar" data-wt-progress-bar></span>
-                </div>
-
-                <div class="wt-caption-row">
-                  <span class="wt-step-label" data-wt-step-label></span>
-                  <button type="button" class="wt-play-btn" data-wt-play aria-pressed="false">▶ Play tour</button>
-                </div>
-
-                <div class="wt-nav-row">
-                  <button type="button" class="wt-nav-btn wt-back" data-wt-prev>← Back</button>
-                  <button type="button" class="wt-nav-btn wt-next" data-wt-next>Next step →</button>
-                </div>
-
-                <p class="wt-motion-note" data-wt-motion-note hidden>
-                  Autoplay is off because reduced motion is on in your device settings. Use Next step to go step by step.
-                </p>
-              </aside>
+          <div class="wt" data-walkthrough>
+            <div class="wt-head">
+              <div class="wt-tabs" data-wt-tabs role="group" aria-label="Choose a screen"></div>
             </div>
 
-            <p class="wt-keys-hint" aria-hidden="true">Tip: use ← → arrow keys to step through the tour</p>
+            <div class="wt-frame">
+              <div class="wt-stage" data-wt-stage></div>
+
+              <aside class="wt-notes" data-wt-caption aria-label="Tour notes">
+                <div class="wt-notes-text">
+                  <p class="wt-kicker" data-wt-kicker></p>
+                  <h3 class="wt-title" data-wt-title></h3>
+                  <p class="wt-body" data-wt-body></p>
+                </div>
+
+                <div class="wt-foot">
+                  <div class="wt-progress" aria-hidden="true"><span class="wt-bar" data-wt-progress-bar></span></div>
+                  <div class="wt-controls">
+                    <button type="button" class="wt-icon-btn" data-wt-prev aria-label="Previous step">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg>
+                    </button>
+                    <button type="button" class="wt-icon-btn" data-wt-next aria-label="Next step">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+                    </button>
+                    <p class="wt-count" data-wt-step-label></p>
+                    <button type="button" class="wt-play" data-wt-play aria-pressed="false">Play</button>
+                  </div>
+                  <p class="wt-motion-note" data-wt-motion-note hidden>
+                    Autoplay is off because reduced motion is on in your device settings. Use the arrows to go step by step.
+                  </p>
+                </div>
+              </aside>
+            </div>
 
             <p class="sr-only" data-wt-live aria-live="polite"></p>
           </div>
         </div>
       </section>
 
-      <!-- ======================= What's new in the latest release ======================= -->
-      <section class="section whats-new-section" id="whats-new" aria-labelledby="whats-new-heading">
-        <div class="wrap narrow" data-reveal>
-          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>What's new</p>
-          <h2 id="whats-new-heading">PenguinIQ AI <span data-current-version>v1.1.0</span> is here.</h2>
-          <p class="section-intro">
-            A fresh update for Class 11 Science students, released on
-            <time datetime="2026-12-22" data-current-release-date>22 December 2026</time>.
-            Your saved questions and answers stay on your phone after updating.
-          </p>
+      <!-- ================= What's new ================= -->
+      <section class="section release-section" id="whats-new" aria-labelledby="release-heading">
+        <div class="wrap">
+          <div class="release" data-reveal>
+            <div class="release-intro">
+              <div class="section-head-top">
+                <p class="kicker">What's new</p>
+                <span class="section-index">04 / 07</span>
+              </div>
+              <h2 class="release-version" id="release-heading"><span class="release-v-label">Version</span><span data-current-version>v1.1.0</span></h2>
+              <p class="release-date"><time datetime="2026-12-22" data-current-release-date>22 December 2026</time></p>
+              <p class="release-summary">A fresher look and smarter answers. Your saved questions stay on your phone after updating.</p>
+              <div class="release-actions">
+                <a class="btn btn-ink" href="/download" data-download-link>Download <span data-current-version>v1.1.0</span></a>
+                <a class="link-arrow" href="https://github.com/theSimpleCoder37/PenguinIQAI/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-current-release-link>Release notes <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
 
-          <ul class="check-list changelog-list">
-            <li>
-              <strong>A fresh new look</strong>
-              <span>Colours and screens are cleaner and easier to read, in both light and dark themes.</span>
-            </li>
-            <li>
-              <strong>Smarter answers</strong>
-              <span>If one AI model is busy or has finished for today, the app tries the next model on its own, so you can keep asking questions.</span>
-            </li>
-            <li>
-              <strong>Clearer daily limits</strong>
-              <span>Settings now shows how many questions you have used and how many are left for each model separately.</span>
-            </li>
-            <li>
-              <strong>See which model answered</strong>
-              <span>Each answer and exercise set now shows the model that made it, in small text below the reply.</span>
-            </li>
-            <li>
-              <strong>Clearer messages</strong>
-              <span>If Gemini's server is busy, the error message now says so clearly instead of blaming this app.</span>
-            </li>
-            <li>
-              <strong>Easier to use</strong>
-              <span>Bigger buttons and clearer headings make the app easier to tap and read. The app logo on the About page now also matches its rounded shape.</span>
-            </li>
-          </ul>
-
-          <p class="privacy-line changelog-note">
-            <strong>Good to know:</strong> you still need your own free Gemini API key. Your key
-            stays only on your phone, inside the app. No ads, no tracking.
-            Requires Android 8.0 or newer.
-            Already use an older version? Download <span data-current-version>v1.1.0</span> and
-            install it. Your saved questions and answers stay on your phone after updating.
-          </p>
-
-          <div class="cta-row changelog-cta">
-            <a class="btn btn-primary" href="/download" data-download-link>Download <span data-current-version>v1.1.0</span> for Android</a>
-            <a class="btn btn-ghost" href="https://github.com/theSimpleCoder37/PenguinIQAI/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-current-release-link>Full release notes on GitHub</a>
+            <div class="release-log">
+              <p class="release-list-label">In this release</p>
+              <ol class="release-list">
+                <li><h3>A fresh new look</h3><p>Cleaner colours and screens, in both light and dark themes.</p></li>
+                <li><h3>Smarter answers</h3><p>If one model is busy or used up for today, the app tries the next one on its own.</p></li>
+                <li><h3>Clearer daily limits</h3><p>Settings shows how many questions are left for each model separately.</p></li>
+                <li><h3>See which model answered</h3><p>Every answer and paper shows the model that made it.</p></li>
+                <li><h3>Clearer messages</h3><p>If Gemini is busy, the app says so plainly instead of blaming itself.</p></li>
+                <li><h3>Easier to use</h3><p>Bigger buttons, clearer headings, and a logo that matches its rounded shape.</p></li>
+              </ol>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ======================= Setup ======================= -->
-      <section class="section" id="start">
-        <div class="wrap narrow" data-reveal>
-          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>Get started</p>
-          <h2>Start in three simple steps.</h2>
-          <p class="section-intro">
-            PenguinIQ AI is free to download. You only need your own Gemini
-            API key. Here is how to get started:
-          </p>
-
-          <ol class="steps">
-            <li class="step">
-              <span class="step-num" aria-hidden="true">1</span>
-              <div>
-                <h3>Download the app</h3>
-                <p>Install the free Android app from the link below. The latest version is <span data-current-version>v1.1.0</span>. If you already have an older version, install this update over it and your saved questions stay safe.</p>
+      <!-- ================= Setup ================= -->
+      <section class="section setup" id="start">
+        <div class="wrap">
+          <div class="setup-grid">
+            <div class="setup-intro" data-reveal>
+              <div class="section-head-top">
+                <p class="kicker">How to start</p>
+                <span class="section-index">05 / 07</span>
               </div>
-            </li>
-            <li class="step">
-              <span class="step-num" aria-hidden="true">2</span>
-              <div>
-                <h3>Get your Gemini API key</h3>
-                <p>
-                  Not sure how to get your Gemini API key? No worries. Watch
-                  this quick YouTube tutorial and follow the steps. You can
-                  also create a free key yourself at
-                  <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>.
-                  It only takes a few minutes.
-                </p>
-                <p class="tutorial-row">
-                  <a
-                    class="btn btn-primary btn-sm"
-                    href="https://youtube.com/shorts/evXCdiNwEiQ"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-tutorial-link
-                  >
-                    ▶ Watch Tutorial on YouTube
-                  </a>
-                </p>
-              </div>
-            </li>
-            <li class="step">
-              <span class="step-num" aria-hidden="true">3</span>
-              <div>
-                <h3>Add the key in the app</h3>
-                <p>Paste your key in Settings, choose Class 11 Science, and you are done.</p>
-              </div>
-            </li>
-          </ol>
+              <h2>Ready in <em>three steps.</em></h2>
+              <p>Free to download. The only extra thing you need is your own Gemini API key.</p>
 
-          <p class="privacy-line">
-            <strong>One important thing:</strong> your key stays only on your phone, inside the app.
-            Your questions and images go to Google to generate answers, and the free tier has limits,
-            so unlimited use is not promised. Never enter your key on this website.
-          </p>
+              <div class="margin-note">
+                <h3>Your key stays yours</h3>
+                <p>It lives only on your phone, inside the app. Never type it on this website. Questions go to Google to make answers, and the free tier has limits.</p>
+              </div>
+            </div>
 
-          <div class="subjects-row">
-            <span class="subjects-label">Available now for:</span>
-            <ul class="subject-pills" aria-label="Supported subjects">
-              <li>Physics</li>
-              <li>Chemistry</li>
-              <li>Maths 1</li>
-              <li>Maths 2</li>
-              <li>Biology</li>
-              <li class="pill-soon">Class 12 coming soon</li>
+            <ol class="steps" data-reveal>
+              <li>
+                <span class="step-n" aria-hidden="true">1</span>
+                <div>
+                  <h3>Download the app</h3>
+                  <p>Install it from the button below. Already on an older version? Install over it and your saved questions stay.</p>
+                  <a class="btn btn-ink btn-sm" href="/download" data-download-link>Download <span data-current-version>v1.1.0</span></a>
+                </div>
+              </li>
+              <li>
+                <span class="step-n" aria-hidden="true">2</span>
+                <div>
+                  <h3>Get a Gemini API key</h3>
+                  <p>The tutorial shows you how in a few minutes. You can also create one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>.</p>
+                  <a class="link-arrow" href="https://youtube.com/shorts/evXCdiNwEiQ" target="_blank" rel="noopener noreferrer" data-tutorial-link>Watch the tutorial <span aria-hidden="true">↗</span></a>
+                </div>
+              </li>
+              <li>
+                <span class="step-n" aria-hidden="true">3</span>
+                <div>
+                  <h3>Paste it in Settings</h3>
+                  <p>Choose Class 11 Science, paste the key, and start asking. Answers come from your book from the first question.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="subjects" data-reveal>
+            <div class="subjects-head">
+              <h3 class="subjects-title">Class 11 Science subjects</h3>
+              <span class="head-aside">5 covered · 1 soon</span>
+            </div>
+            <ul class="subjects-list">
+              <li><span class="subject-n">01</span>Physics</li>
+              <li><span class="subject-n">02</span>Chemistry</li>
+              <li><span class="subject-n">03</span>Maths 1</li>
+              <li><span class="subject-n">04</span>Maths 2</li>
+              <li><span class="subject-n">05</span>Biology</li>
+              <li class="is-soon"><span class="subject-n">06</span>Class 12 <span class="soon-tag">Soon</span></li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- ======================= FAQ ======================= -->
-      <section class="section faq-section" id="faq">
-        <div class="wrap narrow" data-reveal>
-          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>Questions</p>
-          <h2>FAQ.</h2>
-          <p class="section-intro">Short answers, in simple words.</p>
+      <!-- ================= FAQ ================= -->
+      <section class="section faq" id="faq">
+        <div class="wrap faq-grid">
+          <div class="faq-intro" data-reveal>
+            <div class="section-head-top">
+              <p class="kicker">Questions</p>
+              <span class="section-index">06 / 07</span>
+            </div>
+            <h2>FAQ</h2>
+            <p>Short answers. If something is still unclear, the community can help.</p>
+            <a class="link-arrow" href="https://chat.whatsapp.com/D6hEVt2S6wOF2p5bdUp7Q3" target="_blank" rel="noopener noreferrer">Join the WhatsApp community <span aria-hidden="true">↗</span></a>
+          </div>
 
-          <div class="faq-list">
-            <details class="faq-item">
+          <div class="faq-list" data-reveal>
+            <details>
               <summary>Is PenguinIQ AI free?</summary>
-              <p>Yes. The app is completely free and there is no subscription. You only need your own Gemini API key, and Google free tier limits may apply.</p>
+              <p>Yes. The app is completely free with no subscription. You only need your own Gemini API key, and Google free tier limits may apply.</p>
             </details>
-            <details class="faq-item">
+            <details>
               <summary>Why do I need a Gemini API key?</summary>
-              <p>Google Gemini writes the answers and explanations. Each student uses their own key, so the usage stays linked to your own account. In <span data-current-version>v1.1.0</span>, if one model is busy or has finished for today, the app tries the next model on its own. Settings also shows how many questions are left for each model separately.</p>
+              <p>Google Gemini writes the answers and explanations. Each student uses their own key, so usage stays on your own account. In <span data-current-version>v1.1.0</span>, if one model is busy the app tries the next one on its own.</p>
             </details>
-            <details class="faq-item">
+            <details>
               <summary>Where do I get a key?</summary>
-              <p>Follow the three steps above. The YouTube tutorial walks you through it, or you can create a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. Paste the key only inside the app.</p>
+              <p>The tutorial in the setup steps walks you through it, or create one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. Paste it only inside the app.</p>
             </details>
-            <details class="faq-item">
+            <details>
               <summary>Which class and subjects are covered?</summary>
-              <p>Class 11 Science: Physics, Chemistry, Maths 1, Maths 2 and Biology. Class 12 is coming soon. No date is promised yet.</p>
+              <p>Class 11 Science: Physics, Chemistry, Maths 1, Maths 2 and Biology. Class 12 is coming soon, with no date promised yet.</p>
             </details>
-            <details class="faq-item">
+            <details>
               <summary>Does it work on iPhone?</summary>
-              <p>Not yet. PenguinIQ AI is available for Android 8.0 and above only.</p>
+              <p>Not yet. PenguinIQ AI is for Android 8.0 and above only.</p>
             </details>
-            <details class="faq-item">
+            <details>
               <summary>Do I need internet?</summary>
-              <p>Yes. Your questions and images are sent to Google to generate answers, so an internet connection is needed.</p>
+              <p>Yes. Your questions and images go to Google to generate answers, so you need a connection.</p>
             </details>
-            <details class="faq-item">
-              <summary>I already use PenguinIQ AI. How do I update?</summary>
-              <p>Download the latest version, <span data-current-version>v1.1.0</span>, from the button above or below, and install it over your current app. Your saved questions and answers stay on your phone after updating, and your API key stays saved in the app.</p>
+            <details>
+              <summary>How do I update?</summary>
+              <p>Download the latest version, <span data-current-version>v1.1.0</span>, and install it over your current app. Saved questions and your key stay in place.</p>
             </details>
-            <details class="faq-item">
+            <details>
               <summary>Where is my key saved?</summary>
               <p>On your phone, inside the app. This website never asks for your key, and you should never enter it here.</p>
             </details>
-            <details class="faq-item">
+            <details>
               <summary>How do I know an answer came from the book?</summary>
-              <p>Every answer shows its source, like S1 or S2. Tap the source to see the chapter and page, then check your book.</p>
+              <p>Every answer shows its source, like S1 or S2. Tap it to see the chapter and page, then check your book.</p>
             </details>
           </div>
         </div>
       </section>
 
-      <!-- ======================= Community + Download ======================= -->
-      <section class="section final-section" id="download">
-        <div class="wrap narrow final-inner" data-reveal>
-          <img
-            class="final-mascot"
-            src="/assets/brand/penguiniq-ai-mascot.svg"
-            alt=""
-            aria-hidden="true"
-            width="1024"
-            height="1024"
-            loading="lazy"
-            decoding="async"
-          />
-          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>Download</p>
-          <h2>Ready to start?</h2>
-          <p>
-            The latest version, PenguinIQ AI <span data-current-version>v1.1.0</span>, is here,
-            with a fresh new look and smarter answers. Download the free app
-            on your Android phone, add your own free Gemini key, and start
-            studying from your textbook. Agar koi doubt ho to WhatsApp
-            community me poochho, hum help karenge.
-          </p>
-
-          <p class="dl-error" data-download-error hidden>
-            The latest APK could not be found right now. Please try again after some time.
-          </p>
-
-          <div data-download-ready>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="/download" data-download-link>Download PenguinIQ AI</a>
-              <a class="btn btn-ghost" href="https://chat.whatsapp.com/D6hEVt2S6wOF2p5bdUp7Q3" target="_blank" rel="noopener noreferrer">
-                Join WhatsApp community
-              </a>
+      <!-- ================= Download ================= -->
+      <section class="section download on-night" id="download">
+        <div class="wrap download-grid">
+          <div class="download-copy" data-reveal>
+            <div class="section-head-top">
+              <p class="kicker">Get the app</p>
+              <span class="section-index">07 / 07</span>
             </div>
+            <img class="download-mascot" src="/assets/brand/penguiniq-ai-mascot.svg" alt="" aria-hidden="true" width="1024" height="1024" loading="lazy" decoding="async" />
+            <h2>Study from <em>your book.</em></h2>
+            <p>PenguinIQ AI <span data-current-version>v1.1.0</span> is ready. Free, no ads, no tracking. Agar koi doubt ho to WhatsApp community me poochho.</p>
+            <div class="download-actions">
+              <a class="btn btn-light btn-lg" href="/download" data-download-link>
+                Download PenguinIQ AI
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-outline-light btn-lg" href="https://chat.whatsapp.com/D6hEVt2S6wOF2p5bdUp7Q3" target="_blank" rel="noopener noreferrer">WhatsApp community</a>
+            </div>
+            <p class="download-meta">Free · Android 8.0+ · Version <span data-current-version>v1.1.0</span><br />Your own Gemini key needed · No account</p>
+            <p class="dl-error" data-download-error hidden>The latest APK could not be found right now. Please try again after some time.</p>
           </div>
 
-          <p class="final-note">Free Android app · Android 8.0+ · Version <span data-current-version>v1.1.0</span> · Your own Gemini key is needed. The app itself is free.</p>
-          <p class="final-links">
-            <a href="https://github.com/theSimpleCoder37/PenguinIQAI/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-current-release-link><span data-current-version>v1.1.0</span> release notes</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://github.com/theSimpleCoder37/PenguinIQAI" target="_blank" rel="noopener noreferrer">Android source code</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://www.instagram.com/walkwithrehan" target="_blank" rel="noopener noreferrer">Instagram <span translate="no">@walkwithrehan</span></a>
-            <span aria-hidden="true">·</span>
-            <a href="https://www.linkedin.com/in/rehan-sayyed1102" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://github.com/theSimpleCoder37" target="_blank" rel="noopener noreferrer">GitHub <span translate="no">@theSimpleCoder37</span></a>
-          </p>
+          <figure class="download-visual" aria-hidden="true">
+            <img src="/assets/screenshots/04-exercise.webp" alt="" width="1280" height="2048" loading="lazy" decoding="async" />
+          </figure>
         </div>
       </section>
     </main>
 
-    <!-- Sticky mobile download bar: appears after the hero, hides at the
-         final download section. JS-driven; stays hidden without JS. -->
-    <div class="sticky-cta" data-sticky-cta role="region" aria-label="Download PenguinIQ AI" hidden>
-      <a class="btn btn-primary sticky-cta-btn" href="/download" data-download-link>Download PenguinIQ AI <span class="btn-arrow" aria-hidden="true">→</span></a>
-      <span class="sticky-cta-note" aria-hidden="true">Free · Android 8.0+</span>
-    </div>
-
-    <!-- ======================= Footer ======================= -->
+    <!-- ================= Footer ================= -->
     <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <a class="brand" href="#top" aria-label="PenguinIQ AI, back to top">
-          <img class="brand-mark" src="/assets/brand/penguiniq-ai-logo-mark.svg" alt="" width="1708" height="1708" loading="lazy" />
-          <span class="brand-name" translate="no">PenguinIQ AI</span>
-        </a>
-        <p>Your textbook. Your AI study companion.<br />Your key stays in the app, never on this website.</p>
-        <p class="footer-credit">Built with <span class="credit-heart" aria-hidden="true">♥</span> for students by <strong>Rehan Sayyed</strong>.</p>
-        <nav class="footer-links" aria-label="Footer">
-          <a href="#tour">App tour</a>
-          <a href="#whats-new">What's new</a>
-          <a href="#start">Setup</a>
-          <a href="#faq">FAQ</a>
-          <a href="/download" data-download-link>Download</a>
-        </nav>
-        <p class="footer-bottom">© <span data-year>2026</span> PenguinIQ AI · Free for students</p>
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="PenguinIQ AI, back to top">
+              <img class="brand-mark" src="/assets/brand/penguiniq-ai-logo-mark.svg" alt="" width="1708" height="1708" loading="lazy" />
+              <span class="brand-name" translate="no">PenguinIQ AI</span>
+            </a>
+            <p>Your textbook. Your AI study companion.</p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer">
+            <div>
+              <h3>Site</h3>
+              <ul>
+                <li><a href="#tour">App tour</a></li>
+                <li><a href="#whats-new">What's new</a></li>
+                <li><a href="#start">Setup</a></li>
+                <li><a href="#faq">FAQ</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>App</h3>
+              <ul>
+                <li><a href="/download" data-download-link>Download</a></li>
+                <li><a href="https://github.com/theSimpleCoder37/PenguinIQAI/releases" target="_blank" rel="noopener noreferrer">All releases</a></li>
+                <li><a href="https://github.com/theSimpleCoder37/PenguinIQAI" target="_blank" rel="noopener noreferrer">Source code</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Elsewhere</h3>
+              <ul>
+                <li><a href="https://www.instagram.com/walkwithrehan" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a href="https://www.linkedin.com/in/rehan-sayyed1102" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/theSimpleCoder37" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> PenguinIQ AI. Built by Rehan Sayyed.</p>
+          <p>Your key stays in the app, never on this website.</p>
+        </div>
       </div>
     </footer>
+
+    <div class="menu-sheet" id="mobile-menu" data-mobile-menu hidden>
+      <div class="menu-sheet-head wrap">
+        <a class="brand" href="#top" aria-label="PenguinIQ AI, back to top">
+          <img class="brand-mark" src="/assets/brand/penguiniq-ai-logo-mark.svg" alt="" width="1708" height="1708" />
+          <span class="brand-name" translate="no">PenguinIQ AI</span>
+        </a>
+        <button type="button" class="menu-close" data-menu-close>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" /></svg>
+          Close
+        </button>
+      </div>
+      <nav class="menu-sheet-nav wrap" aria-label="Menu">
+        <ul>
+          <li><a href="#why"><span class="menu-index">02</span>Why it works</a></li>
+          <li><a href="#tour"><span class="menu-index">03</span>App tour</a></li>
+          <li><a href="#whats-new"><span class="menu-index">04</span>What's new</a></li>
+          <li><a href="#start"><span class="menu-index">05</span>How to start</a></li>
+          <li><a href="#faq"><span class="menu-index">06</span>FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="menu-sheet-foot wrap">
+        <a class="btn btn-ink btn-lg" href="/download" data-download-link>Download the free app</a>
+        <p>Free for Class 11 Science · Android 8.0+</p>
+      </div>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>

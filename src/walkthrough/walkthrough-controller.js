@@ -32,7 +32,7 @@ export function initWalkthrough(root) {
   const panelBody = root.querySelector('[data-wt-body]');
   const stepLabel = root.querySelector('[data-wt-step-label]');
   const progressBar = root.querySelector('[data-wt-progress-bar]');
-  const caption = root.querySelector('[data-wt-caption]');
+  const panel = root.querySelector('[data-wt-caption]');
   const live = root.querySelector('[data-wt-live]');
   const prevBtn = root.querySelector('[data-wt-prev]');
   const nextBtn = root.querySelector('[data-wt-next]');
@@ -98,11 +98,27 @@ export function initWalkthrough(root) {
     figures.forEach((f, i) => {
       f.fig.hidden = i !== si;
     });
+    let activeTab = null;
     tabButtons.forEach((btn, i) => {
       const selected = i === si && !state.finished;
       btn.setAttribute('aria-pressed', String(i === si));
       btn.classList.toggle('is-active', selected);
+      if (selected) activeTab = btn;
     });
+
+    // On phones the tab rail scrolls sideways; move only the rail itself.
+    // (Never call scrollIntoView here: it also scrolls the page vertically,
+    // which made the site jump while the tour was playing.)
+    if (activeTab && tabsWrap) {
+      const tabRect = activeTab.getBoundingClientRect();
+      const wrapRect = tabsWrap.getBoundingClientRect();
+      if (tabRect.right > wrapRect.right - 12 || tabRect.left < wrapRect.left) {
+        tabsWrap.scrollTo({
+          left: tabsWrap.scrollLeft + (tabRect.left - wrapRect.left) - 12,
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        });
+      }
+    }
 
     figures[si].setActive(state.finished ? -1 : ai);
 
@@ -111,12 +127,12 @@ export function initWalkthrough(root) {
       panelTitle.textContent = "That's the full tour";
       panelBody.textContent =
         'You have seen all six screens of PenguinIQ AI. Ready to start? Download the app below.';
-      stepLabel.textContent = `All ${TOTAL} steps done`;
+      stepLabel.textContent = `${TOTAL} / ${TOTAL}`;
     } else {
       panelKicker.textContent = screen.kicker;
       panelTitle.textContent = ann.title;
       panelBody.textContent = ann.body;
-      stepLabel.textContent = `Step ${state.step + 1} of ${TOTAL} · ${screen.tab}`;
+      stepLabel.textContent = `${state.step + 1} / ${TOTAL}`;
     }
 
     if (progressBar) {
@@ -125,10 +141,10 @@ export function initWalkthrough(root) {
     }
 
     // Gentle caption swap animation (skipped under reduced motion via CSS).
-    if (caption) {
-      caption.classList.remove('is-swapping');
-      void caption.offsetWidth;
-      caption.classList.add('is-swapping');
+    if (panel) {
+      panel.classList.remove('is-swapping');
+      void panel.offsetWidth;
+      panel.classList.add('is-swapping');
     }
 
     prevBtn.disabled = state.step === 0 && !state.finished;
@@ -136,13 +152,13 @@ export function initWalkthrough(root) {
 
     if (playBtn) {
       if (state.playing) {
-        playBtn.textContent = '❚❚ Pause';
+        playBtn.textContent = 'Pause';
         playBtn.setAttribute('aria-pressed', 'true');
       } else if (state.finished) {
-        playBtn.textContent = '↺ Watch again';
+        playBtn.textContent = 'Play again';
         playBtn.setAttribute('aria-pressed', 'false');
       } else {
-        playBtn.textContent = '▶ Play tour';
+        playBtn.textContent = 'Play';
         playBtn.setAttribute('aria-pressed', 'false');
       }
     }
@@ -230,15 +246,27 @@ export function initWalkthrough(root) {
     if (document.hidden) stopTour();
   });
 
-  root.addEventListener('keydown', (event) => {
-    const target = event.target.closest('button, [tabindex]');
-    if (!target) return;
+  function handleKeys(event) {
+    if (event.defaultPrevented) return;
+    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (event.metaKey || event.ctrlKey) return;
     if (event.altKey && event.key === 'ArrowRight') { event.preventDefault(); stopTour(); nextStep(); }
     else if (event.altKey && event.key === 'ArrowLeft') { event.preventDefault(); stopTour(); prevStep(); }
     else if (event.key === 'ArrowRight') { event.preventDefault(); stopTour(); nextStep(); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); stopTour(); prevStep(); }
     else if (event.key === 'Home') { event.preventDefault(); stopTour(); goToStep(0); }
     else if (event.key === 'End') { event.preventDefault(); stopTour(); goToStep(TOTAL - 1); }
+  }
+
+  root.addEventListener('keydown', handleKeys);
+
+  // Once the frame is the thing on screen, arrow keys should just work even
+  // if the click landed on plain text and focus sits on <body>.
+  document.addEventListener('keydown', (event) => {
+    const r = root.getBoundingClientRect();
+    const onScreen = r.top < window.innerHeight * 0.75 && r.bottom > window.innerHeight * 0.25;
+    if (!onScreen || !event.target.closest('body')) return;
+    handleKeys(event);
   });
 
   // Swipe on the stage (mobile-first: thumb navigation, no buttons needed)
